@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>极速拼版工坊 PrintPack Lite — 免费在线证件照 6 寸冲印排版 & 水晶标预览</title>
+<style>
+  :root { --bg:#0c1220; --panel:#172033; --panel2:#11192a; --border:#2a3954; --text:#f1f5f9; --muted:#94a3b8; --accent:#f97316; --green:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo-bar { background:linear-gradient(90deg,#c2410c,#db2777,#4f46e5); padding:7px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; flex-shrink:0; }
+  .promo-bar a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { height:52px; padding:0 16px; background:#090e1a; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-shrink:0; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:800; font-size:15px; }
+  .pill { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(16,185,129,.14); color:#34d399; border:1px solid rgba(16,185,129,.35); }
+  .btn { border:1px solid var(--border); background:var(--panel); color:var(--text); padding:7px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .btn:hover { border-color:var(--accent); }
+  .btn-primary { background:linear-gradient(135deg,#ea580c,#f97316); border-color:transparent; color:#fff; }
+  .btn-pro { background:linear-gradient(135deg,#6366f1,#ec4899); border-color:transparent; color:#fff; }
+  .workspace { flex:1; display:grid; grid-template-columns:340px 1fr; min-height:0; }
+  .sidebar { background:var(--panel2); border-right:1px solid var(--border); overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .card-title { font-size:12px; font-weight:800; color:#fb923c; margin:0 0 9px; display:flex; justify-content:space-between; }
+  .field { margin-bottom:9px; }
+  .field label { display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px; }
+  select, input[type="number"] { width:100%; padding:6px 8px; border-radius:7px; border:1px solid var(--border); background:#0c1220; color:var(--text); font-size:12.5px; }
+  .pro-box { border:1px dashed rgba(249,115,22,.55); background:rgba(249,115,22,.08); border-radius:10px; padding:11px; font-size:12px; color:#fed7aa; line-height:1.58; }
+  .stage { display:flex; flex-direction:column; min-width:0; min-height:0; background:#090f1c; }
+  .stage-bar { height:42px; padding:0 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
+  .canvas-area { flex:1; overflow:auto; display:grid; place-items:center; padding:18px; }
+  #previewCanvas { max-width:100%; max-height:calc(100vh - 160px); width:auto; height:auto; box-shadow:0 20px 55px rgba(0,0,0,.6); border:1px solid #475569; background:#fff; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.68); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(520px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+  .modal ul { margin:10px 0 16px; padding-left:18px; color:#cbd5e1; font-size:13.5px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="promo-bar">
+  <span>📐 <strong>极速拼版工坊 PrintPack Lite</strong>（免费体验证件照 6 寸冲印排版）｜升级 <strong>Pro 离线完整版仅 ¥4.9</strong>（300DPI pHYs 透明 PNG + 精确毫米印刷 PDF + 57×100cm 水晶标自动拼版 + 一键去白底 + 九宫格 ZIP）</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥4.9 解锁 Pro / ¥9.9 全家桶 →</a>
+</div>
+<header>
+  <div class="brand">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 工具集首页</a>
+    <span>📐 极速拼版工坊 PrintPack Lite</span>
+    <span class="pill">🔒 100% 本地排版 · 证件照不上传</span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-primary" id="btnExport">导出 150DPI 体验图</button>
+    <button class="btn btn-pro" onclick="openProModal()">🔒 导出 300DPI PNG / PDF (Pro ¥4.9)</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="card">
+      <div class="card-title">
+        <span>证件照冲印排版（Lite 免费可用）</span>
+        <button class="btn" id="btnDemo" style="padding:3px 8px;font-size:11px;">示例照</button>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" id="btnPick" style="width:100%;">选择本地证件照（纯本地不上传）</button>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+      <div class="field">
+        <label>证件照尺寸</label>
+        <select id="idSize">
+          <option value="25,35">标准 1 寸（25 × 35 mm）</option>
+          <option value="22,32">小 1 寸（22 × 32 mm）</option>
+          <option value="35,49">标准 2 寸（35 × 49 mm）</option>
+          <option value="35,45">小 2 寸（35 × 45 mm）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>相纸尺寸</label>
+        <select id="idPaper">
+          <option value="152,102">6 寸相纸（152 × 102 mm · 网印仅几毛钱）</option>
+          <option value="127,89">5 寸相纸（127 × 89 mm）</option>
+        </select>
+      </div>
+      <div class="field"><label>照片间距 (mm)</label><input type="number" id="idGap" value="3" min="1" max="12" /></div>
+    </div>
+
+    <div class="pro-box">
+      <strong>🔥 升级 PrintPack Pro 完整离线版（仅 ¥4.9 永久买断）</strong><br/>
+      • <strong>UV 水晶标/贴纸自动拼版</strong>：支持 57×100cm / 30×100cm / A3 / A4，无限贴纸均分自动排满整卷<br/>
+      • <strong>真 300DPI pHYs 透明 PNG + 精确毫米印刷版 PDF</strong>：PS / 印刷厂直接识别真实物理厘米<br/>
+      • <strong>一键去白底 / 证件照换红蓝白底</strong>（BFS 边缘抠换）<br/>
+      • <strong>九宫格切图 ZIP + 聊天长图无缝拼接</strong><br/>
+      <button class="btn btn-pro" style="width:100%;margin-top:9px;" onclick="openProModal()">¥4.9 解锁 Pro / ¥9.9 4合1全家桶</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-bar">
+      <span id="statInfo">6 寸相纸自动排版</span>
+      <span style="color:#34d399;font-weight:700;">去照相馆排版收 ¥20+，自己排完网印只要 ¥0.5</span>
+    </div>
+    <div class="canvas-area">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="proModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">📐 解锁极速拼版工坊 PrintPack Pro（仅 ¥4.9）</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0;">一次买断单文件离线版，省下找淘宝/小红书人工排版的钱：</p>
+    <ul>
+      <li><strong>UV 水晶标 / 贴纸 57×100cm 自动拼版</strong>：自动算最大均分份数，一键排满 98%+ 版面</li>
+      <li><strong>真实 300DPI pHYs 物理元数据注入</strong>：导出透明底 PNG 打开即精确厘米</li>
+      <li><strong>零依赖精确毫米 PDF 导出</strong>：直接发给印刷厂或冲印店打印不缩放</li>
+      <li><strong>白底贴纸一键抠透明 + 证件照换红/蓝/白底 + 九宫格切图打包 ZIP</strong></li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥4.9 →</a>
+      <a class="btn btn-pro" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 4合1 全家桶 ¥9.9 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let idImg = null;
+function openProModal() { $('proModal').style.display = 'grid'; }
+
+function render() {
+  const [pw, ph] = $('idPaper').value.split(',').map(Number);
+  const [iw, ih] = $('idSize').value.split(',').map(Number);
+  const gap = Math.max(1, Number($('idGap').value) || 3);
+  const dpi = 150, ppm = dpi / 25.4;
+  const c = $('previewCanvas');
+  c.width = Math.round(pw * ppm); c.height = Math.round(ph * ppm);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+
+  const calc = (w, h) => {
+    const cols = Math.floor((pw - 8 + gap) / (w + gap));
+    const rows = Math.floor((ph - 8 + gap) / (h + gap));
+    return { cols, rows, total: cols * rows, w, h };
+  };
+  let best = calc(iw, ih), rot = false;
+  const alt = calc(ih, iw);
+  if (alt.total > best.total) { best = alt; rot = true; }
+
+  const sx = (pw - (best.cols * best.w + Math.max(0, best.cols - 1) * gap)) / 2;
+  const sy = (ph - (best.rows * best.h + Math.max(0, best.rows - 1) * gap)) / 2;
+
+  for (let r = 0; r < best.rows; r++) {
+    for (let col = 0; col < best.cols; col++) {
+      const x = Math.round((sx + col * (best.w + gap)) * ppm);
+      const y = Math.round((sy + r * (best.h + gap)) * ppm);
+      const w = Math.round(best.w * ppm), h = Math.round(best.h * ppm);
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      if (idImg) {
+        ctx.translate(x + w/2, y + h/2);
+        if (rot) ctx.rotate(Math.PI / 2);
+        const tw = rot ? h : w, th = rot ? w : h;
+        const sc = Math.max(tw / idImg.naturalWidth, th / idImg.naturalHeight);
+        ctx.drawImage(idImg, -idImg.naturalWidth*sc/2, -idImg.naturalHeight*sc/2, idImg.naturalWidth*sc, idImg.naturalHeight*sc);
+      }
+      ctx.restore();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+    }
+  }
+  $('statInfo').textContent = `${pw}×${ph}mm 相纸自动排入 ${best.total} 张（${best.cols}列 × ${best.rows}行）· Lite 体验版 150DPI`;
+}
+
+function loadDemo() {
+  const c = document.createElement('canvas'); c.width = 413; c.height = 579;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#438edb'; ctx.fillRect(0, 0, 413, 579);
+  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.ellipse(206, 560, 150, 130, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(160, 440); ctx.lineTo(206, 515); ctx.lineTo(252, 440); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f3d2b3'; ctx.fillRect(178, 375, 56, 75);
+  ctx.beginPath(); ctx.ellipse(206, 275, 92, 114, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(206, 240, 96, Math.PI, 0); ctx.fill();
+  const im = new Image(); im.onload = () => { idImg = im; render(); }; im.src = c.toDataURL('image/png');
+}
+
+$('btnPick').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image(); im.onload = () => { idImg = im; render(); }; im.src = URL.createObjectURL(f);
+};
+$('btnDemo').onclick = loadDemo;
+['idSize','idPaper','idGap'].forEach(id => $(id).addEventListener('input', render));
+$('btnExport').onclick = () => {
+  $('previewCanvas').toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+    a.download = 'PrintPack-Lite-证件照排版-150DPI.png'; a.click();
+  }, 'image/png');
+};
+loadDemo();
+</script>
+</body>
+</html>
