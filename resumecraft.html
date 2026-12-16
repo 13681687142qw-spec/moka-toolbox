@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一页高薪简历工坊 ResumeCraft Lite — 免费在线实时排版 & STAR 体检</title>
+<style>
+  :root { --bg:#0f172a; --panel:#162033; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#1d4ed8,#4f46e5,#db2777); padding:7px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; flex-shrink:0; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { height:50px; padding:0 16px; background:#090e1a; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+  .btn { border:1px solid var(--border); background:var(--card); color:var(--text); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .btn-green { background:linear-gradient(135deg,#059669,#10b981); border-color:transparent; color:#fff; }
+  .btn-pro { background:linear-gradient(135deg,#f97316,#ec4899); border-color:transparent; color:#fff; }
+  .workspace { flex:1; display:grid; grid-template-columns:400px 1fr; min-height:0; }
+  .editor { background:var(--panel); border-right:1px solid var(--border); overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .ecard { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:11px; }
+  .etitle { font-size:12px; font-weight:800; color:#60a5fa; margin:0 0 8px; }
+  .row { display:flex; gap:7px; margin-bottom:7px; } .row > * { flex:1; }
+  input, textarea { width:100%; padding:6px 8px; border-radius:7px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:12.5px; font-family:inherit; }
+  textarea { resize:vertical; min-height:64px; }
+  .tpl-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+  .tpl-btn { padding:6px 3px; border-radius:7px; border:1px solid var(--border); background:#0f172a; color:#cbd5e1; font-size:11px; font-weight:700; cursor:pointer; }
+  .tpl-btn.active { border-color:#38bdf8; background:rgba(56,189,248,.16); color:#fff; }
+  .tpl-btn.locked { border-style:dashed; color:#fdba74; opacity:.82; }
+  .stage { background:#1e293b; overflow:auto; padding:18px; display:flex; flex-direction:column; align-items:center; }
+  .a4 { width:210mm; min-height:297mm; background:#fff; color:#1e293b; padding:14mm; box-shadow:0 20px 55px rgba(0,0,0,.55); position:relative; font-size:13px; line-height:1.56; }
+  .r-hd { border-bottom:2px solid var(--ac,#1d4ed8); padding-bottom:10px; margin-bottom:11px; }
+  .r-sec { margin-bottom:10px; }
+  .r-st { font-size:14px; font-weight:800; color:var(--ac,#1d4ed8); border-left:3.5px solid var(--ac,#1d4ed8); padding:2px 0 3px 8px; background:var(--sf,#eff6ff); margin-bottom:6px; }
+  .lite-foot { position:absolute; bottom:7mm; left:14mm; right:14mm; text-align:center; font-size:10.5px; color:#94a3b8; border-top:1px dashed #e2e8f0; padding-top:4px; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(520px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+  @media print { @page { size:A4 portrait; margin:0; } .promo, header, .editor { display:none !important; } .workspace { display:block; } .stage { padding:0; background:#fff; } .a4 { box-shadow:none; } }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>📝 <strong>告别 ¥49~¥99 简历网站付费墙！</strong>当前 Lite 版可免费实时排版体验｜升级 <strong>ResumeCraft Pro 离线完整版仅 ¥3.9</strong>（解锁全部 8 套 ATS 模板 + 6 份高薪范例 + 100% 无水印纯净矢量 A4 PDF）</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥3.9 去水印买断 / ¥9.9 全家桶 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 7 合 1 工具集首页</a>
+    <span>📝 一页高薪简历工坊 ResumeCraft Lite</span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn" id="btnPrint">导出体验版 PDF</button>
+    <button class="btn btn-pro" onclick="openPro()">🔒 导出纯净无水印 PDF (Pro ¥3.9)</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="editor">
+    <div class="ecard">
+      <div class="etitle">模板切换（Lite 开放 2 套 / Pro 全部 8 套）</div>
+      <div class="tpl-grid">
+        <button class="tpl-btn active" onclick="setTpl('#1d4ed8','#eff6ff',this)">极客技术蓝</button>
+        <button class="tpl-btn" onclick="setTpl('#0f172a','#f1f5f9',this)">大厂极简黑</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 精致双栏</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 商务精英</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 考研学术</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 活力校招</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 外企哈佛</button>
+        <button class="tpl-btn locked" onclick="openPro()">🔒 高级暖灰</button>
+      </div>
+    </div>
+    <div class="ecard">
+      <div class="etitle">基本信息（修改右侧实时联动）</div>
+      <div class="row"><input id="fName" value="林辰" /><input id="fRole" value="高级前端 / 全栈开发工程师" /></div>
+      <div class="row"><input id="fContact" value="📞 138-0013-8000 · ✉️ linchen.dev@example.com · 📍 深圳 · 4年经验" /></div>
+    </div>
+    <div class="ecard"><div class="etitle">教育背景</div><textarea id="fEdu" rows="2">华南理工大学 · 软件工程（本科）｜ 2018.09 - 2022.06 ｜ GPA 3.7/4.0</textarea></div>
+    <div class="ecard"><div class="etitle">专业技能</div><input id="fSkills" value="TypeScript, Vue 3, React 18, Node.js, Vite, Canvas, 性能优化" /></div>
+    <div class="ecard">
+      <div class="etitle">工作 / 项目经历（每行一条亮点）</div>
+      <textarea id="fExp" rows="9">星云互动科技有限公司 · 高级前端工程师（2023.07 - 至今）
+- 主导低代码搭建平台重构，将首屏 LCP 耗时从 2.8s 降至 0.9s，核心转化率提升 18.4%
+- 设计纯前端离屏 Canvas 批量导出引擎，日均处理 12 万张高清图，节省 65% 服务器算力成本
+- 搭建团队组件库与 CI 质量门禁，覆盖 45+ 组件，需求平均交付周期缩短 30%
+
+墨卡离线工具集（独立开源项目 · 2025.08 - 至今）
+- 零第三方框架实现离线单文件排版、300DPI 印刷拼版与 AES-256 客户端提货引擎</textarea>
+    </div>
+  </aside>
+  <main class="stage">
+    <div class="a4" id="a4">
+      <div id="root"></div>
+      <div class="lite-foot">由 ResumeCraft Lite 免费体验版排版 · 升级 ¥3.9 Pro 单文件离线版可彻底去除本行脚标并解锁全部 8 套高薪模板</div>
+    </div>
+  </main>
+</div>
+<div class="modal-bg" id="proModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">📝 解锁 ResumeCraft Pro（仅 ¥3.9 永久买断）</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;">不到超级简历/WPS 会员 1/10 的价格，隐私简历永不上传服务器：</p>
+    <ul style="color:#cbd5e1;font-size:13.5px;line-height:1.8;padding-left:18px;">
+      <li><strong>100% 纯净无水印矢量 A4 PDF</strong>（ATS 机器 100% 精准识别文字）</li>
+      <li><strong>8 套大厂/外企/双栏/考研模板 + 6 份各行业高薪完整范例</strong></li>
+      <li><strong>一键挤进单页 A4 自动缩放 + STAR 量化指标体检 + 证件照上传 + JSON 备份</strong></li>
+    </ul>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <a class="btn btn-green" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥3.9 →</a>
+      <a class="btn btn-pro" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 7 合 1 全家桶 ¥9.9 →</a>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function openPro() { $('proModal').style.display = 'grid'; }
+window.setTpl = (ac, sf, btn) => {
+  document.querySelectorAll('.tpl-btn:not(.locked)').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  $('a4').style.setProperty('--ac', ac); $('a4').style.setProperty('--sf', sf);
+};
+function render() {
+  const expHtml = $('fExp').value.split('\n').map(l => {
+    const t = l.trim(); if (!t) return '<div style="height:6px;"></div>';
+    if (t.startsWith('-')) return `<div style="padding-left:14px;">• ${esc(t.slice(1).trim()).replace(/(\d+(?:\.\d+)?(?:%|万|s|倍|\+))/g,'<strong>$1</strong>')}</div>`;
+    return `<div style="font-weight:800;margin-top:6px;color:#0f172a;">${esc(t)}</div>`;
+  }).join('');
+  $('root').innerHTML = `
+    <div class="r-hd">
+      <div style="font-size:24px;font-weight:900;color:#0f172a;">${esc($('fName').value)}</div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--ac,#1d4ed8);margin-top:2px;">${esc($('fRole').value)}</div>
+      <div style="font-size:11.5px;color:#475569;margin-top:6px;">${esc($('fContact').value)}</div>
+    </div>
+    <div class="r-sec"><div class="r-st">教育背景</div><div>${esc($('fEdu').value)}</div></div>
+    <div class="r-sec"><div class="r-st">专业技能</div><div>${esc($('fSkills').value)}</div></div>
+    <div class="r-sec"><div class="r-st">工作与核心项目经历</div>${expHtml}</div>`;
+}
+['fName','fRole','fContact','fEdu','fSkills','fExp'].forEach(id => $(id).addEventListener('input', render));
+$('btnPrint').onclick = () => window.print();
+render();
+</script>
+</body>
+</html>

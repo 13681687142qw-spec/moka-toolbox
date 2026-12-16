@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>爆款封面 & 截图美化 SnapFrame Lite — 免费在线公众号/小红书/B站封面制作</title>
+<style>
+  :root { --bg:#090d18; --panel:#141d31; --panel2:#0e1626; --border:#263450; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#7e22ce,#db2777,#ea580c); padding:7px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; flex-shrink:0; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { height:50px; padding:0 16px; background:#060a14; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+  .btn { border:1px solid var(--border); background:var(--panel); color:var(--text); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .btn-primary { background:linear-gradient(135deg,#9333ea,#ec4899); border-color:transparent; color:#fff; }
+  .workspace { flex:1; display:grid; grid-template-columns:320px 1fr; min-height:0; }
+  .sidebar { background:var(--panel2); border-right:1px solid var(--border); overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:11px; padding:11px; }
+  .ctitle { font-size:12px; font-weight:800; color:#d8b4fe; margin:0 0 8px; }
+  .field { margin-bottom:8px; }
+  .field label { display:block; font-size:11.5px; color:#cbd5e1; margin-bottom:3px; }
+  input, select { width:100%; padding:6px 8px; border-radius:7px; border:1px solid var(--border); background:#090d18; color:var(--text); font-size:12.5px; }
+  .grad-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .gdot { height:26px; border-radius:7px; border:2px solid transparent; cursor:pointer; }
+  .gdot.active { border-color:#fff; }
+  .gdot.locked { opacity:.55; display:grid; place-items:center; font-size:11px; border:1px dashed #fb923c; }
+  .stage { flex:1; display:grid; place-items:center; padding:18px; overflow:auto; background:#070b14; }
+  #cv { max-width:100%; max-height:calc(100vh - 140px); width:auto; height:auto; border-radius:10px; box-shadow:0 22px 60px rgba(0,0,0,.6); }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(500px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>🎨 <strong>爆款封面 & 截图美化 SnapFrame</strong> · 免费体验封面制作｜升级 <strong>Pro 离线单文件仅 ¥2.9</strong>（解锁 16 套高级渐变 + macOS 截图套壳 + 隐私马赛克/红框箭头标注 + 高亮代码卡 + 2x 无水印导出）</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 解锁 Pro / ¥9.9 全家桶 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 7 合 1 工具集首页</a>
+    <span>🎨 爆款封面 & 截图美化 SnapFrame Lite</span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn" id="btnDl">导出 1x 体验图</button>
+    <button class="btn btn-primary" onclick="openPro()">🔒 2x 无水印 + 截图打码/代码卡 (¥2.9)</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="card">
+      <div class="ctitle">渐变配色（Lite 开放 4 套 / Pro 16 套）</div>
+      <div class="grad-grid" id="grads"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">封面尺寸与文案</div>
+      <div class="field">
+        <label>平台尺寸</label>
+        <select id="sz">
+          <option value="1280,720">B站 / 掘金 / 知乎 (16:9)</option>
+          <option value="900,383">公众号首图 (2.35:1)</option>
+          <option value="1080,1440">小红书竖版 (3:4)</option>
+        </select>
+      </div>
+      <div class="field"><label>顶部标签</label><input id="badge" value="🔥 2026 效率神器 · 纯离线免费试玩" /></div>
+      <div class="field"><label>主标题第一行</label><input id="t1" value="告别 ¥89/年 会员付费墙！" /></div>
+      <div class="field"><label>高亮第二行</label><input id="t2" value="单文件 HTML 离线效率神器" /></div>
+      <div class="field"><label>副标题</label><input id="sub" value="零安装 · 零上传 · 拔掉网线照常跑" /></div>
+    </div>
+    <div class="card" style="border-style:dashed;border-color:rgba(249,115,22,.5);">
+      <div class="ctitle" style="color:#fb923c;">🔒 Pro 完整离线版（仅 ¥2.9 买断）</div>
+      <div style="font-size:12px;color:#cbd5e1;line-height:1.65;">
+        • <strong>macOS/Safari 截图套壳</strong> + 鼠标拖动打马赛克/画红框/画箭头<br/>
+        • <strong>高亮代码美图卡片</strong>（Ray.so 离线平替）<br/>
+        • <strong>16 套高级渐变 + 2x 超清无水印导出</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="openPro()">¥2.9 单买 / ¥9.9 带走 7 款工具</button>
+    </div>
+  </aside>
+  <main class="stage"><canvas id="cv"></canvas></main>
+</div>
+<div class="modal-bg" id="proModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">🎨 解锁 SnapFrame Pro（仅 ¥2.9 永久买断）</h3>
+    <ul style="color:#cbd5e1;font-size:13.5px;line-height:1.8;padding-left:18px;">
+      <li><strong>2x 超清无水印 PNG 导出</strong>（去除右下角 Lite 水印）</li>
+      <li><strong>截图套壳 + 隐私马赛克/红框/箭头标注</strong>（Ctrl+V 粘贴即打码）</li>
+      <li><strong>高亮代码卡片模式</strong> + 全部 16 套苹果级渐变背景</li>
+    </ul>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <a class="btn" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥2.9 →</a>
+      <a class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 7 合 1 全家桶 ¥9.9 →</a>
+    </div>
+  </div>
+</div>
+<script>
+const GRADS = [
+  ['#0284c7','#4f46e5','#c026d3'],
+  ['#f97316','#ec4899','#8b5cf6'],
+  ['#059669','#0d9488','#0284c7'],
+  ['#0f172a','#312e81','#7c3aed']
+];
+const $ = id => document.getElementById(id);
+let gi = 0;
+function openPro() { $('proModal').style.display = 'grid'; }
+function initGrads() {
+  $('grads').innerHTML = GRADS.map((g,i)=>`<div class="gdot ${i===gi?'active':''}" onclick="gi=${i};initGrads();render()" style="background:linear-gradient(135deg,${g[0]},${g[1]},${g[2]});"></div>`).join('')
+    + Array.from({length:4},()=>`<div class="gdot locked" onclick="openPro()" style="background:#1e293b;">🔒</div>`).join('');
+}
+function render() {
+  const [w,h] = $('sz').value.split(',').map(Number);
+  const c = $('cv'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const g = GRADS[gi], grd = ctx.createLinearGradient(0,0,w,h);
+  grd.addColorStop(0,g[0]); grd.addColorStop(.5,g[1]); grd.addColorStop(1,g[2]);
+  ctx.fillStyle = grd; ctx.fillRect(0,0,w,h);
+  const fs = 64 * (Math.min(w,h) / 720);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(255,255,255,.18)';
+  ctx.font = `700 ${Math.round(fs*.34)}px "PingFang SC",sans-serif`;
+  const bw = ctx.measureText($('badge').value).width + 36;
+  ctx.beginPath(); ctx.roundRect(w/2-bw/2, h*.23-fs*.32, bw, fs*.64, 999); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText($('badge').value, w/2, h*.23);
+  ctx.font = `900 ${Math.round(fs)}px "PingFang SC",sans-serif`;
+  ctx.fillText($('t1').value, w/2, h*.44);
+  const t2w = ctx.measureText($('t2').value).width;
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath(); ctx.roundRect(w/2-t2w/2-22, h*.6-fs*.72, t2w+44, fs*1.44, 14); ctx.fill();
+  ctx.fillStyle = '#0f172a'; ctx.fillText($('t2').value, w/2, h*.6);
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `600 ${Math.round(fs*.4)}px "PingFang SC",sans-serif`;
+  ctx.fillText($('sub').value, w/2, h*.78);
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('SnapFrame Lite · 无水印版 ¥2.9', w - 22, h - 22);
+}
+['sz','badge','t1','t2','sub'].forEach(id => $(id).addEventListener('input', render));
+$('btnDl').onclick = () => $('cv').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'SnapFrame-Lite-cover.png'; a.click(); });
+initGrads(); render();
+</script>
+</body>
+</html>

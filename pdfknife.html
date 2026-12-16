@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>离线 PDF 瑞士军刀 PDFKnife Lite — 免费体验电子发票 2 合 1 A4 拼版</title>
+<style>
+  :root { --bg:#0b1120; --panel:#151f32; --border:#27354f; --text:#f1f5f9; --muted:#94a3b8; --orange:#f97316; --green:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#b91c1c,#ea580c,#4f46e5); padding:8px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { padding:12px 18px; background:#070c17; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .wrap { max-width:960px; margin:24px auto; padding:0 18px; width:100%; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .drop { border:2px dashed #475569; border-radius:12px; padding:26px; text-align:center; background:rgba(15,23,42,.6); cursor:pointer; }
+  .btn { border:1px solid var(--border); background:#1d2a42; color:var(--text); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-primary { background:linear-gradient(135deg,#dc2626,#ea580c); border-color:transparent; color:#fff; }
+  .btn-green { background:linear-gradient(135deg,#059669,#10b981); border-color:transparent; color:#fff; }
+  .btn-pro { background:linear-gradient(135deg,#f97316,#ec4899); border-color:transparent; color:#fff; }
+  .pro-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-top:12px; }
+  .pro-chip { padding:12px; border-radius:10px; border:1px dashed rgba(249,115,22,.5); background:rgba(249,115,22,.07); cursor:pointer; }
+  .pro-chip strong { display:block; font-size:13.5px; color:#fed7aa; margin-bottom:4px; }
+  .pro-chip span { font-size:12px; color:#cbd5e1; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(520px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+  .modal ul { margin:10px 0 16px; padding-left:18px; color:#cbd5e1; font-size:13.5px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>📄 <strong>离线 PDF 瑞士军刀 PDFKnife</strong> · 告别 ¥89/年 WPS PDF 会员！免费体验 2 张发票 2合1 拼版｜升级 <strong>Pro 离线完整版仅 ¥4.9</strong>（无限发票 2合1/4合1、合并/拆分/删页/旋转、中文水印、多图转PDF）或 <strong>¥9.9 带走 7 款神器</strong></span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥4.9 解锁 Pro / ¥9.9 全家桶 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 7 合 1 工具集首页</a>
+    <span>📄 离线 PDF 瑞士军刀 PDFKnife Lite</span>
+  </div>
+  <button class="btn btn-pro" onclick="openPro()">🔥 ¥4.9 解锁 6 合 1 离线完整版</button>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2 style="margin:0 0 6px;">🧾 电子发票 2 合 1 A4 拼版免费体验（Lite 上限 2 张）</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">100% 本地浏览器运行，发票绝不上传服务器，支持自动绘制虚线裁剪引导线。</p>
+    <div class="drop" id="drop">
+      <strong>拖入最多 2 张电子发票 PDF，或先生成模拟发票秒测</strong>
+      <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="button" id="btnPick">选择本地发票 PDF（≤2张）</button>
+        <button class="btn" type="button" id="btnDemo">生成 2 张模拟发票体验</button>
+      </div>
+      <input type="file" id="inFile" accept=".pdf,application/pdf" multiple hidden />
+    </div>
+    <div id="list" style="margin-top:12px;font-size:13px;color:#cbd5e1;"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <span id="stat" style="color:#34d399;font-size:13px;font-weight:700;">等待导入发票...</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-green" id="btnRun" disabled>导出 2 合 1 A4 发票 PDF</button>
+        <button class="btn btn-pro" onclick="openPro()">🔒 4 合 1 / 无限张拼版 (Pro)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px;">🔒 PDFKnife Pro 离线完整版 6 大高阶功能（单买 ¥4.9 · 7 合 1 全家桶仅 ¥9.9）</h3>
+    <p style="margin:0;color:var(--muted);font-size:12.5px;">单文件离线 HTML，内嵌完整 PDF 引擎，拔掉网线也能用一辈子：</p>
+    <div class="pro-grid">
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 电子发票 4 合 1 / 无限张拼版</strong><span>一次拖入 20 张报销发票自动分多页 A4 排版+虚线裁剪</span></div>
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 多 PDF 无限无损合并</strong><span>合同附件、简历+作品集拖拽排序秒合成</span></div>
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 可视化删页 / 旋转 / 拆分 ZIP</strong><span>点选删空白页、修复扫描倒置页、按页码范围提取</span></div>
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 PDF 批量中文防盗水印</strong><span>任意中文字体斜纹全页加盖，合同标书防外泄</span></div>
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 多图一键合成高清 A4 PDF</strong><span>手机拍的合同、作业、小票自动居中合成 A4 PDF</span></div>
+      <div class="pro-chip" onclick="openPro()"><strong>🔒 一键抹除 PDF 隐私元数据</strong><span>彻底清空 Word/WPS 残留的作者用户名与软件痕迹</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="proModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">📄 永久买断 PDFKnife Pro（平替 ¥89/年 WPS 会员）</h3>
+    <ul>
+      <li><strong>单款永久买断仅 ¥4.9</strong>：无订阅、无页数限制、100% 离线单文件 HTML</li>
+      <li><strong>强烈推荐 7 合 1 终极全家桶 ¥9.9</strong>：一次性带走 PDF瑞士军刀 + 一页高薪简历 + 爆款封面打码 + 证件水印 + 300DPI拼版 + CSV清洗 + 墨卡排版，折合每款仅 ¥1.4！</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥4.9 →</a>
+      <a class="btn btn-pro" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 7 合 1 全家桶 ¥9.9 →</a>
+    </div>
+  </div>
+</div>
+
+<script src="./pdf-lib.min.js"></script>
+<script>
+const { PDFDocument, rgb } = window.PDFLib;
+const $ = id => document.getElementById(id);
+let files = [];
+function openPro() { $('proModal').style.display = 'grid'; }
+function render() {
+  $('btnRun').disabled = !files.length;
+  $('stat').textContent = files.length ? `已加载 ${files.length} 张发票（Lite 上限 2 张）` : '等待导入发票...';
+  $('list').innerHTML = files.map((f, i) => `<div>${i+1}. ${f.name}</div>`).join('');
+}
+async function addFiles(list) {
+  for (const f of list) {
+    if (!f.name.toLowerCase().endsWith('.pdf')) continue;
+    if (files.length >= 2) { openPro(); break; }
+    files.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+  }
+  render();
+}
+$('btnPick').onclick = e => { e.stopPropagation(); $('inFile').click(); };
+$('drop').onclick = () => $('inFile').click();
+$('inFile').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('btnDemo').onclick = async e => {
+  e.stopPropagation(); files = [];
+  for (const [idx, amt] of [[1,'¥358.00'],[2,'¥489.00']]) {
+    const c = document.createElement('canvas'); c.width = 1000; c.height = 600;
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,1000,600);
+    ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 5; ctx.strokeRect(20,20,960,560);
+    ctx.fillStyle = '#b91c1c'; ctx.font = '800 32px "PingFang SC",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`电子发票演示样本 #0${idx}`, 500, 100);
+    ctx.fillStyle = '#0f172a'; ctx.font = '700 34px "PingFang SC",sans-serif';
+    ctx.fillText(`价税合计：${amt}`, 500, 340);
+    const pdf = await PDFDocument.create(); const pg = pdf.addPage([600, 360]);
+    pg.drawImage(await pdf.embedPng(await (await new Promise(r => c.toBlob(r,'image/png'))).arrayBuffer()), { x:0,y:0,width:600,height:360 });
+    files.push({ name: `模拟发票-0${idx}.pdf`, bytes: await pdf.save() });
+  }
+  render();
+};
+$('btnRun').onclick = async () => {
+  const out = await PDFDocument.create();
+  const A4W = 595.28, A4H = 841.89, m = 28, gap = 16;
+  const cellW = A4W - m * 2, cellH = (A4H - m * 2 - gap) / 2;
+  const pg = out.addPage([A4W, A4H]);
+  for (let i = 0; i < Math.min(2, files.length); i++) {
+    const src = await PDFDocument.load(files[i].bytes, { ignoreEncryption: true });
+    const [ep] = await out.embedPdf(src, [0]);
+    const sc = Math.min(cellW / ep.width, cellH / ep.height);
+    const dw = ep.width * sc, dh = ep.height * sc;
+    const by = A4H - m - (i + 1) * cellH - i * gap;
+    pg.drawPage(ep, { x: m + (cellW - dw)/2, y: by + (cellH - dh)/2, width: dw, height: dh });
+  }
+  pg.drawLine({ start:{x:16,y:A4H/2}, end:{x:A4W-16,y:A4H/2}, thickness:0.7, color:rgb(.6,.6,.6), dashArray:[5,5] });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));
+  a.download = 'PDFKnife-Lite-发票2合1.pdf'; a.click();
+};
+</script>
+</body>
+</html>

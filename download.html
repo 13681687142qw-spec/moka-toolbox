@@ -5,60 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>墨卡离线效率工坊 · 免网盘自助提货中心 (AES-256 本地解密)</title>
 <style>
-  :root { --bg:#080d1a; --card:#11192c; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#38bdf8; --green:#10b981; --red:#f87171; }
+  :root { --bg:#080d1a; --card:#11192c; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#38bdf8; }
   * { box-sizing:border-box; }
-  body {
-    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-    font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif;
-    background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(56,189,248,.14), transparent), var(--bg);
-    color:var(--text);
-  }
-  .box {
-    width:min(540px, 100%); background:var(--card); border:1px solid var(--border);
-    border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.55);
-  }
-  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(56,189,248,.14), transparent), var(--bg); color:var(--text); }
+  .box { width:min(560px, 100%); background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
   .top a { color:var(--blue); text-decoration:none; font-size:13px; }
   h1 { margin:0 0 8px; font-size:22px; }
-  p.sub { margin:0 0 20px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+  p.sub { margin:0 0 18px; color:var(--muted); font-size:13.5px; line-height:1.6; }
   label { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-bottom:6px; }
-  input {
-    width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--border);
-    background:#090f1d; color:#fff; font-size:16px; font-family:'JetBrains Mono',Consolas,monospace;
-    letter-spacing:0.08em; text-transform:uppercase; outline:none;
-  }
+  input { width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--border); background:#090f1d; color:#fff; font-size:16px; font-family:'JetBrains Mono',Consolas,monospace; letter-spacing:0.08em; text-transform:uppercase; outline:none; }
   input:focus { border-color:var(--blue); }
-  .btn {
-    width:100%; margin-top:14px; padding:13px; border-radius:10px; border:none;
-    background:linear-gradient(135deg,#0284c7,#4f46e5); color:#fff;
-    font-size:15px; font-weight:800; cursor:pointer; transition:.15s;
-  }
-  .btn:hover { filter:brightness(1.08); }
+  .btn { width:100%; margin-top:14px; padding:13px; border-radius:10px; border:none; background:linear-gradient(135deg,#0284c7,#4f46e5); color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
   .btn:disabled { opacity:.55; cursor:wait; }
-  .status {
-    margin-top:14px; padding:11px 13px; border-radius:10px; font-size:13px;
-    display:none; line-height:1.55;
-  }
+  .status { margin-top:14px; padding:11px 13px; border-radius:10px; font-size:13px; display:none; line-height:1.55; }
   .status.ok { display:block; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); color:#6ee7b7; }
   .status.err { display:block; background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.35); color:#fca5a5; }
-  .sku-list {
-    margin-top:22px; padding-top:16px; border-top:1px solid var(--border);
-    font-size:12px; color:var(--muted); line-height:1.8;
-  }
-  .sku-list code {
-    background:#090f1d; border:1px solid var(--border); padding:1px 6px; border-radius:5px;
-    color:#7dd3fc; font-family:ui-monospace,monospace;
-  }
+  .sku-list { margin-top:20px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); line-height:1.85; }
+  .sku-list code { background:#090f1d; border:1px solid var(--border); padding:1px 6px; border-radius:5px; color:#7dd3fc; font-family:ui-monospace,monospace; }
 </style>
 </head>
 <body>
 <div class="box">
   <div class="top">
-    <span style="font-weight:800;font-size:14px;color:var(--blue);">🔑 墨卡效率工坊 · 自助提货中心</span>
+    <span style="font-weight:800;font-size:14px;color:var(--blue);">🔑 墨卡效率工坊 · 7 合 1 自助提货中心</span>
     <a href="./">← 返回工具集首页</a>
   </div>
   <h1>免网盘即时提取 Pro 离线版</h1>
-  <p class="sub">输入爱发电订单收到的 19 位提取码（如 <code>WG26-XXXX-XXXX-XXXX</code>），系统将自动识别对应商品并在本机浏览器内通过 <strong>AES-256-GCM</strong> 实时解密下载标准 <code>.zip</code> 压缩包，无需任何网盘客户端。</p>
+  <p class="sub">输入您的 19 位专属提取码，浏览器将自动识别商品并通过本地 <strong>AES-256-GCM</strong> 实时解密下载标准 <code>.zip</code> 压缩包，无需百度网盘客户端。</p>
 
   <label for="keyInput">请输入您的专属提取码</label>
   <input id="keyInput" type="text" placeholder="例如：MK26-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
@@ -66,87 +40,63 @@
   <div class="status" id="statusBox"></div>
 
   <div class="sku-list">
-    <strong>支持的商品提取码前缀（自动识别）：</strong><br/>
-    • <code>MK26-...</code> — 4 合 1 全家桶永久合集（¥9.9）<br/>
+    <strong>支持自动识别的全部 8 组提取码前缀：</strong><br/>
+    • <code>MK26-...</code> — <strong>终极 7 合 1 全家桶永久合集（¥9.9）</strong><br/>
+    • <code>PK26-...</code> — 离线 PDF 瑞士军刀 &amp; 电子发票拼版 PDFKnife Pro（¥4.9）<br/>
+    • <code>RC26-...</code> — 一页高薪简历工坊 ResumeCraft Pro（¥3.9）<br/>
+    • <code>SF26-...</code> — 爆款封面 &amp; 截图打码美化 SnapFrame Pro（¥2.9）<br/>
     • <code>WG26-...</code> — 印章水印卫士 WatermarkGuard Pro（¥3.9）<br/>
     • <code>PP26-...</code> — 极速拼版工坊 PrintPack Pro（¥4.9）<br/>
     • <code>SC26-...</code> — 数据洗剪吹 SheetClean Pro（¥2.9）<br/>
     • <code>MC26-...</code> — 墨卡排版 MarkCard Studio Pro（¥4.9）<br/>
-    <div style="margin-top:8px;">还没有提取码？前往 <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener" style="color:var(--blue);">爱发电主页获取 →</a></div>
+    <div style="margin-top:8px;">还没有提取码？前往 <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener" style="color:var(--blue);">爱发电商店获取（¥2.9 起 / 全家桶 ¥9.9）→</a></div>
   </div>
 </div>
 
 <script>
 const PREFIX_MAP = {
-  'WG26': 'wg',
-  'PP26': 'pp',
-  'SC26': 'sc',
-  'MC26': 'mc',
-  'MK26': 'bundle'
+  'MK26': 'bundle', 'PK26': 'pk', 'RC26': 'rc', 'SF26': 'sf',
+  'WG26': 'wg', 'PP26': 'pp', 'SC26': 'sc', 'MC26': 'mc'
 };
 const $ = id => document.getElementById(id);
-
 function b64ToBytes(b64) {
-  const bin = atob(b64);
-  const u8 = new Uint8Array(bin.length);
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   return u8;
 }
-
-function setStatus(ok, html) {
-  const el = $('statusBox');
-  el.className = 'status ' + (ok ? 'ok' : 'err');
-  el.innerHTML = html;
-}
+function setStatus(ok, html) { const el = $('statusBox'); el.className = 'status ' + (ok ? 'ok' : 'err'); el.innerHTML = html; }
 
 async function unlock() {
   const key = $('keyInput').value.trim().toUpperCase();
-  const prefix = key.slice(0, 4);
-  const pid = PREFIX_MAP[prefix];
+  const pid = PREFIX_MAP[key.slice(0, 4)];
   if (!pid || key.length < 15) {
-    setStatus(false, '提取码格式不正确，请完整粘贴 19 位提取码（以 <code>MK26</code> / <code>WG26</code> / <code>PP26</code> / <code>SC26</code> / <code>MC26</code> 开头）。');
+    setStatus(false, '提取码格式不正确，请完整粘贴 19 位提取码（以 MK26/PK26/RC26/SF26/WG26/PP26/SC26/MC26 开头）。');
     return;
   }
-
   const btn = $('btnUnlock');
-  btn.disabled = true;
-  btn.textContent = '正在拉取密文并本地 AES-256 解密...';
+  btn.disabled = true; btn.textContent = '正在拉取密文并本地 AES-256 解密...';
   try {
     const resp = await fetch(`./payload-${pid}.json`, { cache: 'no-store' });
     if (!resp.ok) throw new Error('未能加载加密包（HTTP ' + resp.status + '）');
     const pkg = await resp.json();
-
-    const enc = new TextEncoder();
-    const keyMat = await crypto.subtle.importKey('raw', enc.encode(key), 'PBKDF2', false, ['deriveKey']);
+    const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), 'PBKDF2', false, ['deriveKey']);
     const aesKey = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: b64ToBytes(pkg.salt), iterations: pkg.iter, hash: 'SHA-256' },
-      keyMat,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
+      keyMat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
     );
-
     let plainBuf;
-    try {
-      plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(pkg.iv) }, aesKey, b64ToBytes(pkg.ct));
-    } catch {
-      setStatus(false, '提取码校验未通过（解密失败），请核对是否输错字符或多余空格。');
-      return;
-    }
+    try { plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(pkg.iv) }, aesKey, b64ToBytes(pkg.ct)); }
+    catch { setStatus(false, '提取码校验未通过（解密失败），请核对字符或多余空格。'); return; }
 
-    const blob = new Blob([plainBuf], { type: 'application/zip' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = pkg.filename;
+    const url = URL.createObjectURL(new Blob([plainBuf], { type: 'application/zip' }));
+    const a = document.createElement('a'); a.href = url; a.download = pkg.filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-    setStatus(true, `✅ 解密验证成功！正在为您下载 <strong>${pkg.title}</strong><br/>文件名：<code>${pkg.filename}</code>（${(plainBuf.byteLength / 1024).toFixed(1)} KB）<br/>解压后双击 <code>.html</code> 文件即可永久离线使用！`);
+    setStatus(true, `✅ 解密验证成功！正在下载 <strong>${pkg.title}</strong><br/>文件名：<code>${pkg.filename}</code>（${(plainBuf.byteLength / 1024).toFixed(1)} KB）<br/>解压后双击 <code>.html</code> 文件即可永久离线使用！`);
   } catch (err) {
     setStatus(false, '提货失败：' + (err.message || err));
   } finally {
-    btn.disabled = false;
-    btn.textContent = '验证提取码并立即下载 ZIP';
+    btn.disabled = false; btn.textContent = '验证提取码并立即下载 ZIP';
   }
 }
 
