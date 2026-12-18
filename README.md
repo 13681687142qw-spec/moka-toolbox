@@ -12,11 +12,11 @@
 
 | 工具名称 | 核心痛点与亮点 | 在线体验 | Pro 买断 |
 | :--- | :--- | :---: | :---: |
-| **📱 二维码美学工坊 QRCraft** | 永久静态不过期 · WiFi 扫码卡 · vCard 名片 · 中心 Logo · 渐变圆点 · 矢量 SVG · 500条批量 ZIP | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/qrcraft.html) | **¥1.9** |
-| **🗜️ 极速图片压缩转换 PixShrink** | 无限批量 200+ 张 · 二分法精确压 ≤50/200/500KB（考公/政务）· PNG/JPG/WebP/ICO 互转 · 去 EXIF | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/pixshrink.html) | **¥1.9** |
-| **🔍 合同/Word 红蓝比对仪 DiffLens** | 原生浏览器离线解析 `.docx` 合同 · 逐字红绿高亮揪暗改 · JSON 语义比对 · 导出独立核对报告 | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/difflens.html) | **¥2.9** |
-| **🧾 发票汇总 & 报销单 BillSum** | 拖入 PDF 发票建档 · 发票号查重红底预警 · 精准财务人民币大写 · 一键打印标准 A4 费用报销单 | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/billsum.html) | **¥2.9** |
-| **🎁 【职场效率新 4 件套】独立小合集** | 打包带走上述 4 款新品（单买 ¥9.6，与经典 7 合 1 完全不重叠） | — | **¥5.9** |
+| **📱 二维码美学工坊 QRCraft** | 永久静态不过期 · WiFi 扫码卡 · vCard 名片 · 中心 Logo · 渐变圆点 · 矢量 SVG · 500条批量 ZIP | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/qrcraft.html) | [**¥1.9 秒发**](https://afdian.com/item/d386e6e8fb0011f18a0a52540083324c) |
+| **🗜️ 极速图片压缩转换 PixShrink** | 无限批量 200+ 张 · 二分法精确压 ≤50/200/500KB（考公/政务）· PNG/JPG/WebP/ICO 互转 · 去 EXIF | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/pixshrink.html) | [**¥1.9 秒发**](https://afdian.com/item/f044d952fb0011f1be7c525400c8052f) |
+| **🔍 合同/Word 红蓝比对仪 DiffLens** | 原生浏览器离线解析 `.docx` 合同 · 逐字红绿高亮揪暗改 · JSON 语义比对 · 导出独立核对报告 | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/difflens.html) | [**¥2.9 秒发**](https://afdian.com/item/11a0665cfb0111f1b78152540083324c) |
+| **🧾 发票汇总 & 报销单 BillSum** | 拖入 PDF 发票建档 · 发票号查重红底预警 · 精准财务人民币大写 · 一键打印标准 A4 费用报销单 | [在线试用](https://13681687142qw-spec.github.io/moka-toolbox/billsum.html) | [**¥2.9 秒发**](https://afdian.com/item/3ed25b8afb0111f1bbf0525400c8052f) |
+| **🎁 【职场效率新 4 件套】独立小合集** | 打包带走上述 4 款新品（单买 ¥9.6，与经典 7 合 1 完全不重叠） | — | [**¥5.9 秒发**](https://afdian.com/item/77d15d5afb0111f1b66c52540083324c) |
 
 ### 经典 7 合 1 工具线（单买 ¥2.9~¥4.9，经典 7 合 1 全家桶 ¥9.9）
 - **📄 PDFKnife Pro (¥4.9)** — 电子发票 2合1/4合1 A4 拼版 + 合并/删页/旋转/中文水印
