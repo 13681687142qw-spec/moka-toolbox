@@ -3,236 +3,208 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>墨卡离线效率工坊 Moka Toolbox — 7 款双击即用的纯离线单文件 HTML 效率神器</title>
-<meta name="description" content="告别 ¥49~¥89/年 会员付费墙：7 款 100% 本地离线单文件 HTML 工具合集——离线 PDF/电子发票拼版、一页高薪无水印简历、爆款封面打码、证件防盗水印、300DPI水晶标拼版、CSV去乱码脱敏、Markdown排版。" />
+<title>墨卡离线效率工坊 Moka Toolbox v3.0 — 11 款双击即用的纯离线单文件 HTML 神器</title>
+<meta name="description" content="11 款 100% 本地离线单文件 HTML 刚需神器：离线PDF/发票拼版、一页无水印简历、二维码美学工坊、图片压缩控KB、Word合同红蓝比对、发票汇总报销单、证件水印(含PDF)、爆款封面打码、300DPI拼版、CSV修乱码、Markdown排版。" />
 <style>
   :root { --bg:#080d1a; --card:#11192c; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --blue:#38bdf8; --indigo:#6366f1; --green:#10b981; --orange:#f97316; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56,189,248,.14), transparent), var(--bg); color:var(--text); line-height:1.6; }
   a { color:inherit; text-decoration:none; }
-  .wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
   nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid rgba(36,50,77,.65); flex-wrap:wrap; gap:10px; }
   .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; }
   .logo-box { width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,var(--blue),var(--indigo)); display:grid; place-items:center; }
   .nav-links { display:flex; gap:14px; align-items:center; font-size:13.5px; color:var(--muted); }
   .nav-links a:hover { color:#fff; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 15px; border-radius:9px; font-size:13.5px; font-weight:700; border:1px solid var(--border); background:#16213a; color:var(--text); cursor:pointer; transition:.15s; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 15px; border-radius:9px; font-size:13px; font-weight:700; border:1px solid var(--border); background:#16213a; color:var(--text); cursor:pointer; transition:.15s; }
   .btn:hover { border-color:var(--blue); transform:translateY(-1px); }
   .btn-primary { background:linear-gradient(135deg,#0284c7,#4f46e5); border-color:transparent; color:#fff; }
   .btn-bundle { background:linear-gradient(135deg,#f97316,#ec4899); border-color:transparent; color:#fff; }
 
-  .hero { text-align:center; padding:48px 0 28px; }
-  .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:5px 14px; border-radius:999px; font-size:12.5px; font-weight:700; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); color:#34d399; margin-bottom:16px; }
-  .hero h1 { font-size:clamp(28px,4.2vw,44px); line-height:1.22; margin:0 0 14px; letter-spacing:-0.02em; }
+  .hero { text-align:center; padding:44px 0 24px; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:5px 14px; border-radius:999px; font-size:12.5px; font-weight:700; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); color:#34d399; margin-bottom:14px; }
+  .hero h1 { font-size:clamp(28px,4.2vw,44px); line-height:1.22; margin:0 0 12px; letter-spacing:-0.02em; }
   .hero h1 span { background:linear-gradient(90deg,#38bdf8,#818cf8,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .hero p { max-width:740px; margin:0 auto 24px; color:var(--muted); font-size:15px; }
+  .hero p { max-width:760px; margin:0 auto 22px; color:var(--muted); font-size:15px; }
   .hero-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
 
   .bundle-banner {
-    margin:24px 0 32px; padding:22px 26px; border-radius:16px;
-    background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(236,72,153,.14),rgba(99,102,241,.18));
-    border:1px solid rgba(249,115,22,.52);
+    margin:22px 0 30px; padding:22px 26px; border-radius:16px;
+    background:linear-gradient(135deg,rgba(249,115,22,.17),rgba(236,72,153,.15),rgba(99,102,241,.2));
+    border:1px solid rgba(249,115,22,.55);
     display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
   }
   .bundle-banner h2 { margin:0 0 6px; font-size:21px; }
-  .bundle-banner p { margin:0; color:#e2e8f0; font-size:14px; max-width:680px; }
+  .bundle-banner p { margin:0; color:#e2e8f0; font-size:13.8px; max-width:700px; }
   .price-tag { display:flex; align-items:baseline; gap:8px; }
-  .price-now { font-size:32px; font-weight:900; color:#fb923c; }
+  .price-now { font-size:34px; font-weight:900; color:#fb923c; }
   .price-old { font-size:14px; color:var(--muted); text-decoration:line-through; }
 
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:16px; margin-bottom:46px; }
-  .tool-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:19px; display:flex; flex-direction:column; gap:10px; transition:.16s; position:relative; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:15px; margin-bottom:46px; }
+  .tool-card { background:var(--card); border:1px solid var(--border); border-radius:15px; padding:18px; display:flex; flex-direction:column; gap:9px; transition:.16s; }
   .tool-card:hover { border-color:var(--blue); transform:translateY(-2px); }
-  .tool-card.hot { border-color:rgba(249,115,22,.5); }
+  .tool-card.hot { border-color:rgba(249,115,22,.48); }
   .tool-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .tool-ico { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:20px; }
-  .tool-price { font-size:12.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,.13); color:#7dd3fc; border:1px solid rgba(56,189,248,.3); }
+  .tool-ico { width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:19px; }
+  .tool-price { font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(56,189,248,.13); color:#7dd3fc; border:1px solid rgba(56,189,248,.3); }
   .tool-price.hot { background:rgba(249,115,22,.16); color:#fdba74; border-color:rgba(249,115,22,.45); }
-  .tool-card h3 { margin:0; font-size:17.5px; }
+  .tool-card h3 { margin:0; font-size:16.5px; }
   .tool-sub { font-size:12.5px; color:var(--muted); margin:0; }
-  .feat-list { list-style:none; padding:0; margin:4px 0 auto; display:flex; flex-direction:column; gap:5px; font-size:12.5px; color:#cbd5e1; }
+  .feat-list { list-style:none; padding:0; margin:4px 0 auto; display:flex; flex-direction:column; gap:4px; font-size:12.2px; color:#cbd5e1; }
   .feat-list li::before { content:"✓ "; color:var(--green); font-weight:800; }
   .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
-  .card-actions .btn { padding:8px 10px; font-size:12.5px; }
-
-  footer { border-top:1px solid var(--border); padding:26px 0 40px; text-align:center; font-size:13px; color:var(--muted); }
+  .card-actions .btn { padding:7px 9px; font-size:12.5px; }
+  footer { border-top:1px solid var(--border); padding:24px 0 38px; text-align:center; font-size:13px; color:var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
-    <div class="logo"><div class="logo-box">🧰</div><span>墨卡离线效率工坊 Moka Toolbox v2.0</span></div>
+    <div class="logo"><div class="logo-box">🧰</div><span>墨卡离线效率工坊 Moka Toolbox v3.0</span></div>
     <div class="nav-links">
-      <a href="#tools">全部 7 款工具</a>
+      <a href="#tools">全部 11 款工具</a>
       <a href="./download.html">🔑 免网盘自助提货</a>
       <a href="https://github.com/13681687142qw-spec/moka-toolbox" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">爱发电商店</a>
+      <a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">爱发电商店 ⚡24h秒发</a>
     </div>
   </nav>
 
   <section class="hero">
-    <div class="hero-badge">🔒 100% 本地浏览器运行 · 告别 ¥49~¥89/年 会员付费墙 · 绝不上传隐私文件</div>
-    <h1>一次买断，终结订阅制焦虑<br/><span>7 款双击即用的纯离线单文件 HTML 刚需神器</span></h1>
-    <p>电子发票报销拼版、无水印矢量求职简历、PDF 合并删页水印、公众号/小红书爆款封面、证件防盗水印、300DPI 水晶标拼版、CSV 乱码脱敏……单款仅 <strong>¥2.9 ~ ¥4.9</strong>，<strong>7 合 1 终极全家桶仅 ¥9.9（折合每款 ¥1.4）</strong>！</p>
+    <div class="hero-badge">⚡ 爱发电官方认证 · 24 小时付款秒发提取码 · 100% 本地离线绝不上传</div>
+    <h1>拒绝按年订阅与隐私上传<br/><span>11 款双击即用的纯离线单文件 HTML 效率神器</span></h1>
+    <p>全店单款仅 <strong>¥1.9 ~ ¥4.9 永久买断</strong>，<strong>新上线的 4 款职场刚需神器低至 ¥1.9 起，也可打包【职场新 4 件套】仅 ¥5.9（与经典 7 合 1 全家桶 ¥9.9 独立不重叠）</strong>，全部支持免费在线试玩与免网盘秒级提货。</p>
     <div class="hero-cta">
-      <a class="btn btn-bundle" href="https://afdian.com/item/9a47105af89011f186e2525400c8052f" target="_blank" rel="noopener">🔥 ¥9.9 打包带走全部 7 款 Pro 神器</a>
-      <a class="btn" href="./download.html">🔑 已有提取码？立即秒级免网盘提货</a>
+      <a class="btn btn-bundle" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🆕 ¥5.9 带走职场新 4 件套（单买 ¥9.6）</a>
+      <a class="btn" href="./download.html">🔑 已有提取码？立即免网盘解密下载</a>
     </div>
   </section>
 
   <section class="bundle-banner">
     <div>
-      <h2>🎁 【终极 7 合 1 全家桶】墨卡纯离线单文件效率神器永久合集</h2>
-      <p>单买 7 款合计 ¥28.3，打包一次性买断仅需 <strong>¥9.9（平均每款仅 ¥1.4！）</strong>：PDF/发票拼版 + 一页高薪简历 + 爆款封面打码 + 证件水印去EXIF + 300DPI水晶标/证件照拼版 + CSV乱码脱敏 + 墨卡Markdown排版，全部无账号绑定、拔掉网线用一辈子。</p>
+      <h2>🎁 【职场离线效率新 4 件套】¥5.9 独立小合集 &amp; 【经典 7 合 1 全家桶】¥9.9</h2>
+      <p>不想花 9.9 买一大堆？新做的 4 款高刚需工具（二维码美学工坊 ¥1.9 + 极速图片压缩 ¥1.9 + Word合同红蓝比对 ¥2.9 + 发票汇总报销单 ¥2.9，单买 ¥9.6）可单独打包仅 <strong>¥5.9</strong>；老买家买也不重叠！原有经典 7 合 1 全家桶仍保持 <strong>¥9.9</strong> 独立售卖。</p>
     </div>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-      <div class="price-tag"><span class="price-now">¥9.9</span><span class="price-old">单买 ¥28.3</span></div>
-      <a class="btn btn-bundle" href="https://afdian.com/item/9a47105af89011f186e2525400c8052f" target="_blank" rel="noopener">立即获取全家桶 →</a>
+      <div class="price-tag"><span class="price-now">¥5.9</span><span class="price-old">新4款单买 ¥9.6</span></div>
+      <a class="btn btn-bundle" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">⚡ 前往爱发电商店（24h秒发）→</a>
     </div>
   </section>
 
   <section id="tools" class="grid">
-    <!-- NEW 1: PDFKnife -->
+    <!-- NEW v3.0 #1: QRCraft -->
     <article class="tool-card hot">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(239,68,68,.16);">📄</div>
-        <span class="tool-price hot">🔥 爆款 · Pro ¥4.9</span>
-      </div>
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(6,182,212,.16);">📱</div><span class="tool-price hot">🆕 新品 · ¥1.9</span></div>
+      <h3>二维码美学工坊 QRCraft</h3>
+      <p class="tool-sub">永久静态不过期 · WiFi 扫码卡 · vCard 名片 · 中心 Logo · 批量 ZIP & 矢量 SVG</p>
+      <ul class="feat-list">
+        <li>永久直连编码，绝不弹「活码过期需续费」</li>
+        <li>WiFi 扫码直连桌贴 + vCard 扫码存通讯录</li>
+        <li>渐变圆点 + 中心 Logo + 500条批量 ZIP + 矢量 SVG</li>
+      </ul>
+      <div class="card-actions"><a class="btn" href="./qrcraft.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 秒发</a></div>
+    </article>
+
+    <!-- NEW v3.0 #2: PixShrink -->
+    <article class="tool-card hot">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(16,185,129,.16);">🗜️</div><span class="tool-price hot">🆕 新品 · ¥1.9</span></div>
+      <h3>极速图片压缩转换 PixShrink</h3>
+      <p class="tool-sub">无限批量 200+ 张 · 精确压至 ≤50/200/500KB · PNG/JPG/WebP/ICO 互转</p>
+      <ul class="feat-list">
+        <li>考公/教资/政务神器：二分法精确压到指定 KB</li>
+        <li>淘宝800×800 / 小红书 / 1寸2寸裁切 + 批量改名</li>
+        <li>转标准 ICO 图标 + 去 EXIF + 原生批量 ZIP</li>
+      </ul>
+      <div class="card-actions"><a class="btn" href="./pixshrink.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 秒发</a></div>
+    </article>
+
+    <!-- NEW v3.0 #3: DiffLens -->
+    <article class="tool-card hot">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(239,68,68,.16);">🔍</div><span class="tool-price hot">🆕 新品 · ¥2.9</span></div>
+      <h3>合同/Word 红蓝比对仪 DiffLens</h3>
+      <p class="tool-sub">原生离线解析 .docx Word 合同 · 逐字红绿高亮 · JSON 语义比对</p>
+      <ul class="feat-list">
+        <li>保密合同绝不上传云端，秒抓对方暗改条款/金额</li>
+        <li>原生解析 .docx / .txt / .md / JSON 键排序比对</li>
+        <li>一键导出独立 HTML 核对报告 / 打印 PDF 留档</li>
+      </ul>
+      <div class="card-actions"><a class="btn" href="./difflens.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 秒发</a></div>
+    </article>
+
+    <!-- NEW v3.0 #4: BillSum -->
+    <article class="tool-card hot">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(245,158,11,.16);">🧾</div><span class="tool-price hot">🆕 新品 · ¥2.9</span></div>
+      <h3>发票汇总 & 报销单 BillSum</h3>
+      <p class="tool-sub">重复发票号红底预警 · 人民币财务大写 · 一键打印标准公司 A4 报销单</p>
+      <ul class="feat-list">
+        <li>拖入 PDF 发票快速建档，发票号自动查重防退单</li>
+        <li>自动分类占比汇总 + 精准财务人民币大写换算</li>
+        <li>一键打印标准 A4 费用报销单 + 防乱码 Excel</li>
+      </ul>
+      <div class="card-actions"><a class="btn" href="./billsum.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 秒发</a></div>
+    </article>
+
+    <!-- Existing 7 tools -->
+    <article class="tool-card">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(239,68,68,.14);">📄</div><span class="tool-price">🔥 爆款 · ¥4.9</span></div>
       <h3>离线 PDF 瑞士军刀 PDFKnife</h3>
-      <p class="tool-sub">电子发票 2合1/4合1 A4 拼版 + 合并/删页/旋转/水印，直接平替 ¥89/年 WPS 会员</p>
-      <ul class="feat-list">
-        <li>打工人报销刚需：多张电子发票一键 2合1/4合1 A4 拼版+裁剪线</li>
-        <li>多 PDF 无限无损合并 + 可视化删页/旋转/拆分 ZIP</li>
-        <li>支持任意中文字体 PDF 批量防盗斜纹水印</li>
-        <li>多图一键转 A4 PDF + 彻底清除作者隐私元数据</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./pdfknife.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥4.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">电子发票 2合1/4合1 A4 拼版 + 合并/删页/旋转/中文水印（平替 ¥89 WPS 会员）</p>
+      <ul class="feat-list"><li>多张发票一键 2合1/4合1 拼版+裁剪线</li><li>无损合并/可视化删页旋转/中文斜纹水印</li><li>多图转 A4 PDF + 清空作者隐私元数据</li></ul>
+      <div class="card-actions"><a class="btn" href="./pdfknife.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/d0dea59cf90311f1ad01525400c8052f" target="_blank" rel="noopener">¥4.9 秒发</a></div>
     </article>
 
-    <!-- NEW 2: ResumeCraft -->
-    <article class="tool-card hot">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(37,99,235,.18);">📝</div>
-        <span class="tool-price hot">🔥 爆款 · Pro ¥3.9</span>
-      </div>
+    <article class="tool-card">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(37,99,235,.18);">📝</div><span class="tool-price">🔥 爆款 · ¥3.9</span></div>
       <h3>一页高薪简历工坊 ResumeCraft</h3>
-      <p class="tool-sub">8 套 ATS 专业模板 + 6 份大厂/考研范例 + 纯净无水印矢量 A4 PDF，平替 ¥49 超级简历</p>
-      <ul class="feat-list">
-        <li>100% 纯净无水印矢量 PDF（ATS 机筛精准可读）</li>
-        <li>「一键挤进单页 A4」彻底解决多出几行溢页痛点</li>
-        <li>内置 STAR 法则 & 量化指标实时自动体检</li>
-        <li>8 套模板（双栏/哈佛/技术/考研）+ JSON 本地备份</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./resumecraft.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥3.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">8 套 ATS 模板 + 6 份高薪范例 + 一键挤进单页 A4 + 纯净无水印矢量 PDF</p>
+      <ul class="feat-list"><li>100% 纯净无水印矢量 PDF（ATS 精准可读）</li><li>一键挤进单页 A4 + STAR 量化指标自动体检</li><li>支持双栏/哈佛/考研等 8 套专业模板</li></ul>
+      <div class="card-actions"><a class="btn" href="./resumecraft.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/bdd0ec30f90311f1831752540083324c" target="_blank" rel="noopener">¥3.9 秒发</a></div>
     </article>
 
-    <!-- NEW 3: SnapFrame -->
-    <article class="tool-card hot">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(168,85,247,.18);">🎨</div>
-        <span class="tool-price hot">✨ 新品 · Pro ¥2.9</span>
-      </div>
-      <h3>爆款封面 & 截图美化 SnapFrame</h3>
-      <p class="tool-sub">公众号/小红书/B站高点击封面 + macOS 截图套壳马赛克打码 + 高亮代码卡</p>
-      <ul class="feat-list">
-        <li>一键适配公众号 2.35:1、小红书 3:4、B站/掘金 16:9 封面</li>
-        <li>Ctrl+V 粘贴截图直接套壳 + 鼠标拖画马赛克/红框/箭头</li>
-        <li>内置高亮代码美图卡片（Ray.so / Carbon 离线平替）</li>
-        <li>16 套苹果级渐变背景 + 2x 超清无水印 PNG 导出</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./snapframe.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 获取 Pro</a>
-      </div>
-    </article>
-
-    <!-- 4: WatermarkGuard -->
     <article class="tool-card">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(56,189,248,.16);">🛡️</div>
-        <span class="tool-price">Pro ¥3.9 买断</span>
-      </div>
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(56,189,248,.16);">🛡️</div><span class="tool-price">v1.1 含PDF · ¥3.9</span></div>
       <h3>印章水印卫士 WatermarkGuard</h3>
-      <p class="tool-sub">身份证/营业执照/合同/作品集批量防盗水印 & 自动抹除 EXIF/GPS 工具</p>
-      <ul class="feat-list">
-        <li>身份证/执照绝不上传服务器，断网可跑</li>
-        <li>10 套预设 + 双层抗 AI 去水印模式 + PNG Logo</li>
-        <li>政务网限 ≤500KB 自动二分压缩 + 批量打包 ZIP</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./watermark.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/item/30910b7af89011f1aadd52540083324c" target="_blank" rel="noopener">¥3.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">身份证/执照/多页扫描 PDF 批量防盗水印 + 抗 AI 双层纹 + 自动去 EXIF</p>
+      <ul class="feat-list"><li>v1.1 新增支持多页扫描版 PDF 全页叠加水印</li><li>10 套预设 + PNG Logo + 限 ≤500KB 压缩</li><li>支持图片+PDF 混合队列一键打包 ZIP</li></ul>
+      <div class="card-actions"><a class="btn" href="./watermark.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/30910b7af89011f1aadd52540083324c" target="_blank" rel="noopener">¥3.9 秒发</a></div>
     </article>
 
-    <!-- 5: PrintPack -->
     <article class="tool-card">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(249,115,22,.16);">📐</div>
-        <span class="tool-price">Pro ¥4.9 买断</span>
-      </div>
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(168,85,247,.18);">🎨</div><span class="tool-price">¥2.9 买断</span></div>
+      <h3>爆款封面 & 截图美化 SnapFrame</h3>
+      <p class="tool-sub">公众号/小红书/B站封面 + macOS 截图套壳马赛克打码 + 高亮代码卡</p>
+      <ul class="feat-list"><li>Ctrl+V 粘贴截图套壳 + 拖画马赛克/红框箭头</li><li>16 套苹果级渐变 + 2x 超清无水印导出</li><li>内置高亮代码卡片（Ray.so 离线平替）</li></ul>
+      <div class="card-actions"><a class="btn" href="./snapframe.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/a8e54690f90311f181d4525400c8052f" target="_blank" rel="noopener">¥2.9 秒发</a></div>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(249,115,22,.16);">📐</div><span class="tool-price">¥4.9 买断</span></div>
       <h3>极速拼版工坊 PrintPack</h3>
-      <p class="tool-sub">UV 水晶标 57×100cm 300DPI 自动拼版 + 证件照冲印换底 + 九宫格切图</p>
-      <ul class="feat-list">
-        <li>真实写入 PNG pHYs 300DPI 物理尺寸 + 精确毫米 PDF</li>
-        <li>BFS 一键白底抠透明 + 证件照红/蓝/白换底 6 寸排版</li>
-        <li>九宫格切图一键打包 ZIP & 聊天长图无缝拼接</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./printpack.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/item/74d79d94f89011f1ae8552540083324c" target="_blank" rel="noopener">¥4.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">57×100cm 水晶标 300DPI 自动拼版 + 证件照换底冲印 + 九宫格切图 ZIP</p>
+      <ul class="feat-list"><li>真实写入 PNG pHYs 300DPI + 精确毫米 PDF</li><li>BFS 一键去白底 + 证件照红/蓝/白换底排版</li><li>九宫格切图打包 ZIP + 聊天长图无缝拼接</li></ul>
+      <div class="card-actions"><a class="btn" href="./printpack.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/74d79d94f89011f1ae8552540083324c" target="_blank" rel="noopener">¥4.9 秒发</a></div>
     </article>
 
-    <!-- 6: SheetClean -->
     <article class="tool-card">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(16,185,129,.16);">🧹</div>
-        <span class="tool-price">Pro ¥2.9 买断</span>
-      </div>
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(16,185,129,.16);">🧹</div><span class="tool-price">¥2.9 买断</span></div>
       <h3>数据洗剪吹 SheetClean</h3>
-      <p class="tool-sub">纯离线 CSV/Excel/JSON 多表合并、修 GBK 乱码、隐私脱敏与转 SQL</p>
-      <ul class="feat-list">
-        <li>自动修复 Windows/支付宝/微信 GBK 乱码，导出带 BOM</li>
-        <li>多表自动合并去重 + 一键手机号/身份证/邮箱脱敏</li>
-        <li>支持正则替换、Markdown 表格与批量 SQL INSERT</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="./sheetclean.html">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/item/e38617b2f88f11f1b35c52540083324c" target="_blank" rel="noopener">¥2.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">离线 CSV/Excel/JSON 自动修 GBK 乱码 · 多表合并去重 · 隐私脱敏 · 转 SQL</p>
+      <ul class="feat-list"><li>自动修复 Windows/支付宝/微信 GBK 中文乱码</li><li>一键手机号/身份证/邮箱脱敏 + 正则替换</li><li>导出防乱码 BOM CSV / JSON / Markdown / SQL</li></ul>
+      <div class="card-actions"><a class="btn" href="./sheetclean.html">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/e38617b2f88f11f1b35c52540083324c" target="_blank" rel="noopener">¥2.9 秒发</a></div>
     </article>
 
-    <!-- 7: MarkCard Studio -->
     <article class="tool-card">
-      <div class="tool-head">
-        <div class="tool-ico" style="background:rgba(99,102,241,.18);">✨</div>
-        <span class="tool-price">Pro ¥4.9 特惠</span>
-      </div>
+      <div class="tool-head"><div class="tool-ico" style="background:rgba(99,102,241,.18);">✨</div><span class="tool-price">¥4.9 特惠</span></div>
       <h3>墨卡排版 MarkCard Studio</h3>
-      <p class="tool-sub">同一份 Markdown 一键微信公众号无损排版 + 小红书 3:4 知识卡片</p>
-      <ul class="feat-list">
-        <li>12 套杂志级主题 + 10 套爆款 Markdown 模板</li>
-        <li>公众号外链自动转文末脚注，样式 100% 内联</li>
-        <li>按 --- 自动分页导出 2x 无水印高清卡片 ZIP</li>
-      </ul>
-      <div class="card-actions">
-        <a class="btn" href="https://13681687142qw-spec.github.io/markcard-studio/" target="_blank" rel="noopener">在线免费体验</a>
-        <a class="btn btn-primary" href="https://afdian.com/item/dc48f04cf61311f18e19525400c8052f" target="_blank" rel="noopener">¥4.9 获取 Pro</a>
-      </div>
+      <p class="tool-sub">Markdown 一键微信公众号无损排版（外链自动转脚注）+ 小红书 3:4 卡片</p>
+      <ul class="feat-list"><li>12 套杂志级主题 + 10 套爆款 Markdown 模板</li><li>按 --- 自动分页 2x 无水印卡片批量 ZIP</li><li>支持 Ctrl+V 粘贴本地图片，纯离线零上传</li></ul>
+      <div class="card-actions"><a class="btn" href="https://13681687142qw-spec.github.io/markcard-studio/" target="_blank" rel="noopener">在线试用</a><a class="btn btn-primary" href="https://afdian.com/item/dc48f04cf61311f18e19525400c8052f" target="_blank" rel="noopener">¥4.9 秒发</a></div>
     </article>
   </section>
 
   <footer>
-    墨卡离线效率工坊 Moka Toolbox v2.0 · 7 款单文件纯离线 HTML 神器 ·
+    墨卡离线效率工坊 Moka Toolbox v3.0 · 11 款单文件纯离线 HTML 神器 · 爱发电官方认证 24 小时自动发货 ·
     <a href="./download.html" style="color:var(--blue);">免网盘自助提货中心</a> ·
-    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener" style="color:var(--blue);">爱发电主页</a>
+    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener" style="color:var(--blue);">爱发电商店</a>
   </footer>
 </div>
 </body>

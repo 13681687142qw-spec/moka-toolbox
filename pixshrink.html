@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>极速图片压缩转换站 PixShrink Lite — 免费单张离线压缩与转格式</title>
+<style>
+  :root { --bg:#0a101d; --panel:#151f33; --border:#273552; --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#059669,#0284c7,#db2777); padding:7px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { padding:12px 18px; background:#070c17; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .wrap { max-width:900px; margin:24px auto; padding:0 18px; width:100%; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .drop { border:2px dashed #475569; border-radius:12px; padding:28px; text-align:center; background:rgba(15,23,42,.6); cursor:pointer; }
+  .btn { border:1px solid var(--border); background:#1d2a42; color:#fff; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-green { background:linear-gradient(135deg,#059669,#10b981); border-color:transparent; }
+  .btn-pro { background:linear-gradient(135deg,#f97316,#ec4899); border-color:transparent; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(500px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>🗜️ <strong>极速图片压缩转换站 PixShrink Lite</strong>（免费单张压缩）｜升级 <strong>Pro 离线单文件仅 ¥1.9</strong>（无限批量 200+ 张、精确压至 ≤50/200/500KB、转 ICO 图标、考公/淘宝裁切、批量改名 ZIP）⚡付款秒发</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 解锁 Pro / ¥5.9 新4件套 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 11 合 1 工具集首页</a>
+    <span>🗜️ 极速图片压缩转换站 PixShrink Lite</span>
+  </div>
+  <button class="btn btn-pro" onclick="openPro()">🔒 批量 ZIP + 精确控 KB (Pro ¥1.9)</button>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="drop" id="drop">
+      <strong>拖入 1 张图片体验纯本地极速压缩 &amp; 自动去 EXIF</strong>
+      <div style="margin-top:12px;"><button class="btn btn-green" id="btnPick" type="button">选择 1 张本地图片</button></div>
+      <input type="file" id="inF" accept="image/*" hidden />
+    </div>
+    <div id="res" style="margin-top:14px;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px;border-radius:10px;background:#0b1120;border:1px solid var(--border);">
+      <span id="info" style="font-size:13px;"></span>
+      <button class="btn btn-green" id="btnDl">下载压缩后 JPG</button>
+    </div>
+  </div>
+  <div class="card" style="border-style:dashed;border-color:rgba(249,115,22,.5);">
+    <h3 style="margin:0 0 8px;color:#fb923c;">🔥 PixShrink Pro 离线完整版（仅 ¥1.9 · 爱发电付款秒发）</h3>
+    <ul style="color:#cbd5e1;font-size:13px;line-height:1.85;padding-left:18px;margin:0 0 12px;">
+      <li><strong>无数量限制批量压缩</strong>：一次拖入 200+ 张，20ms 原生一键打包 ZIP</li>
+      <li><strong>精确体积上限二分压缩</strong>：一键压至 ≤50KB / ≤200KB / ≤500KB（考公/教资/政务报名刚需）</li>
+      <li><strong>格式全能转换 + 尺寸裁切</strong>：JPG / WebP / PNG / 标准 ICO 网站图标 + 淘宝 800×800 / 小红书 1080×1440 / 电子1寸2寸裁切 + 批量重命名</li>
+    </ul>
+    <a class="btn btn-pro" style="text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 永久买断 / ¥5.9 带走新4件套 →</a>
+  </div>
+</div>
+<div class="modal-bg" id="pm" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">🗜️ 解锁 PixShrink Pro（仅 ¥1.9 · 付款秒发）</h3>
+    <p style="color:var(--muted);font-size:13px;">100% 本地离线单文件 HTML，照片绝不上传服务器，彻底告别 TinyPNG 20 张上限！</p>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <a class="btn btn-green" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥1.9 →</a>
+      <a class="btn btn-pro" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 职场新 4 件套 ¥5.9 →</a>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id); let outBlob = null, outName = 'compressed.jpg';
+function openPro() { $('pm').style.display = 'grid'; }
+async function handle(f) {
+  if (!f || !f.type.startsWith('image/')) return;
+  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = URL.createObjectURL(f); });
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0);
+  outBlob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.78));
+  outName = f.name.replace(/\.[^.]+$/,'') + '-shrunk.jpg';
+  const pct = Math.round((1 - outBlob.size / f.size) * 100);
+  $('info').textContent = `${f.name}：${(f.size/1024).toFixed(1)} KB → ${(outBlob.size/1024).toFixed(1)} KB（省 ${pct}% · 已清 EXIF）`;
+  $('res').style.display = 'flex';
+}
+$('btnPick').onclick = e => { e.stopPropagation(); $('inF').click(); };
+$('drop').onclick = () => $('inF').click();
+$('inF').onchange = e => handle(e.target.files[0]);
+$('btnDl').onclick = () => { if (!outBlob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(outBlob); a.download = outName; a.click(); };
+</script>
+</body>
+</html>

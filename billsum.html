@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>发票汇总 & 报销单 BillSum Lite — 免费人民币大写换算与发票查重体验</title>
+<style>
+  :root { --bg:#0b1120; --panel:#151f32; --border:#28354d; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#b45309,#dc2626,#7c3aed); padding:7px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { padding:12px 18px; background:#070c17; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .wrap { max-width:860px; margin:24px auto; padding:0 18px; width:100%; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; }
+  input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#090e1a; color:#fff; font-size:18px; font-weight:800; }
+  .rmb-out { margin-top:12px; padding:14px; border-radius:10px; background:#090e1a; border:1px solid #f59e0b; color:#fde68a; font-size:20px; font-weight:900; letter-spacing:2px; }
+  .btn { display:inline-block; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none; color:#fff; background:linear-gradient(135deg,#f97316,#ec4899); }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>🧾 <strong>发票汇总 &amp; 报销单 BillSum Lite</strong>（免费人民币财务大写换算）｜升级 <strong>Pro 离线单文件仅 ¥2.9</strong>（拖入 PDF 发票建档、重复发票号红底预警、分类汇总、一键打印标准 A4 费用报销单 + 防乱码 Excel）⚡付款秒发</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 解锁 Pro / ¥5.9 新4件套 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 11 合 1 工具集首页</a>
+    <span>🧾 发票汇总 &amp; 报销单 BillSum Lite</span>
+  </div>
+  <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔒 解锁完整 A4 报销单 &amp; 查重 (¥2.9)</a>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2 style="margin:0 0 8px;">免费体验：财务级人民币大写实时换算</h2>
+    <input id="amt" type="number" step="0.01" value="1234.56" />
+    <div class="rmb-out" id="out">壹仟贰佰叁拾肆元伍角陆分</div>
+  </div>
+  <div class="card" style="border-style:dashed;border-color:rgba(249,115,22,.5);">
+    <h3 style="margin:0 0 8px;color:#fbbf24;">🔥 BillSum Pro 完整离线报销工作台（单买 ¥2.9 · 职场新 4 件套仅 ¥5.9）</h3>
+    <ul style="color:#cbd5e1;font-size:13.5px;line-height:1.85;padding-left:18px;margin:0 0 14px;">
+      <li><strong>拖入电子发票 PDF 快速建档</strong>：自动提取文件名中的发票号、日期、金额与费用类别</li>
+      <li><strong>重复发票号码红底实时预警</strong>：杜绝重复报销被财务打回的尴尬</li>
+      <li><strong>一键打印标准公司 A4《费用报销单》PDF</strong>：自带大写合计、附单据张数与四级审批签字栏</li>
+      <li><strong>导出防乱码 Excel (CSV)</strong>：自动保护 20 位长发票号不变科学计数法</li>
+    </ul>
+    <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 ¥5.9 打包带走职场新 4 件套（或 ¥2.9 单独买断 BillSum）→</a>
+  </div>
+</div>
+<script>
+function toRMB(num) {
+  let n = Math.round(Math.abs(Number(num)||0)*100); if (!n) return '零元整';
+  const d='零壹贰叁肆伍陆柒捌玖', r=['','拾','佰','仟'], b=['','万','亿'], ip=String(Math.floor(n/100)), j=Math.floor((n%100)/10), f=n%10;
+  let o='', z=0;
+  for (let i=0;i<ip.length;i++){ const p=ip.length-i-1, v=Number(ip[i]), q=Math.floor(p/4), m=p%4; if(!v)z++; else{ if(z>0)o+='零'; z=0; o+=d[v]+r[m]; } if(!m && z<4) o+=b[q]; }
+  if (ip!=='0') o+='元';
+  if (!j && !f) o+='整'; else { if(j) o+=d[j]+'角'; else if(ip!=='0') o+='零'; if(f) o+=d[f]+'分'; }
+  return o;
+}
+document.getElementById('amt').oninput = e => document.getElementById('out').textContent = toRMB(e.target.value);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>二维码美学工坊 QRCraft Lite — 免费在线永久静态二维码生成</title>
+<style>
+  :root { --bg:#090d1a; --panel:#141d31; --border:#263450; --text:#f1f5f9; --muted:#94a3b8; --accent:#06b6d4; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .promo { background:linear-gradient(90deg,#0891b2,#4f46e5,#db2777); padding:7px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; flex-shrink:0; }
+  .promo a { background:#fff; color:#0f172a; padding:4px 12px; border-radius:999px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  header { height:50px; padding:0 16px; background:#060a14; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+  .btn { border:1px solid var(--border); background:var(--panel); color:var(--text); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .btn-primary { background:linear-gradient(135deg,#0891b2,#4f46e5); border-color:transparent; color:#fff; }
+  .btn-pro { background:linear-gradient(135deg,#f97316,#ec4899); border-color:transparent; color:#fff; }
+  .workspace { flex:1; display:grid; grid-template-columns:340px 1fr; min-height:0; }
+  .sidebar { background:#0e1626; border-right:1px solid var(--border); overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  textarea { width:100%; padding:8px; border-radius:7px; border:1px solid var(--border); background:#090d1a; color:#fff; font-family:inherit; font-size:12.5px; }
+  .stage { flex:1; display:grid; place-items:center; padding:20px; background:#070b14; }
+  #cv { border-radius:14px; background:#fff; box-shadow:0 20px 55px rgba(0,0,0,.6); max-height:calc(100vh - 150px); }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:80; padding:16px; }
+  .modal { width:min(500px,95vw); background:#11192c; border:1px solid var(--border); border-radius:16px; padding:22px; }
+</style>
+</head>
+<body>
+<div class="promo">
+  <span>📱 <strong>二维码美学工坊 QRCraft Lite</strong>（免费体验基础静态码）｜升级 <strong>Pro 离线单文件仅 ¥1.9</strong>（解锁 WiFi 扫码卡、vCard 电子名片、中心 Logo、渐变圆点、门店立牌、矢量 SVG、批量 ZIP）⚡付款秒发</span>
+  <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 解锁 Pro / ¥5.9 职场新4件套 →</a>
+</div>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+    <a href="./" style="color:var(--muted);text-decoration:none;font-size:13px;">← 11 合 1 工具集首页</a>
+    <span>📱 二维码美学工坊 QRCraft Lite</span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-primary" id="btnDl">导出基础 PNG</button>
+    <button class="btn btn-pro" onclick="openPro()">🔒 矢量 SVG / 批量 ZIP (¥1.9)</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="card">
+      <div style="font-size:12px;font-weight:800;color:#22d3ee;margin-bottom:8px;">网址或文本（永久静态，绝不过期）</div>
+      <textarea id="txt" rows="4">https://13681687142qw-spec.github.io/moka-toolbox/</textarea>
+    </div>
+    <div class="card" style="border-style:dashed;border-color:rgba(249,115,22,.5);">
+      <div style="font-size:12px;font-weight:800;color:#fb923c;margin-bottom:6px;">🔥 Pro 离线完整版仅 ¥1.9（付款自动秒发）</div>
+      <div style="font-size:12px;color:#cbd5e1;line-height:1.7;">
+        • <strong>WiFi 扫码直连桌贴</strong> &amp; <strong>vCard 电子名片</strong><br/>
+        • <strong>中心品牌 Logo 嵌入</strong> + 渐变色/圆点美学码<br/>
+        • <strong>无限放大矢量 SVG</strong> + 500 条批量生成打包 ZIP<br/>
+        • 或 <strong>¥5.9 打包带走 4 款新品小合集</strong>
+      </div>
+      <button class="btn btn-pro" style="width:100%;margin-top:8px;" onclick="openPro()">¥1.9 单买 / ¥5.9 职场新4件套</button>
+    </div>
+  </aside>
+  <main class="stage"><canvas id="cv" width="480" height="480"></canvas></main>
+</div>
+<div class="modal-bg" id="pm" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">📱 解锁 QRCraft Pro（仅 ¥1.9 · 付款秒发）</h3>
+    <ul style="color:#cbd5e1;font-size:13.5px;line-height:1.8;padding-left:18px;">
+      <li><strong>WiFi 扫码直连卡片 + vCard 电子名片 + 门店立牌外框</strong></li>
+      <li><strong>中心 Logo 嵌入 + 渐变圆点风格 + 印刷级矢量 SVG</strong></li>
+      <li><strong>最多 500 条一键批量生成二维码并打包 ZIP</strong></li>
+    </ul>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <a class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥1.9 →</a>
+      <a class="btn btn-pro" style="flex:1;text-align:center;text-decoration:none;" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 职场新 4 件套 ¥5.9 →</a>
+    </div>
+  </div>
+</div>
+<script src="./qrcode.min.js"></script>
+<script>
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+const $ = id => document.getElementById(id);
+function openPro() { $('pm').style.display = 'grid'; }
+function render() {
+  const qr = qrcode(0, 'M'); qr.addData($('txt').value.trim() || 'https://example.com', 'Byte'); qr.make();
+  const n = qr.getModuleCount(), c = $('cv'), ctx = c.getContext('2d'), pad = 32, cell = (480 - pad*2) / n;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 480, 480); ctx.fillStyle = '#0f172a';
+  for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (qr.isDark(r, col)) ctx.fillRect(pad + col*cell, pad + r*cell, cell+0.4, cell+0.4);
+}
+$('txt').oninput = render;
+$('btnDl').onclick = () => $('cv').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'qrcode-lite.png'; a.click(); });
+render();
+</script>
+</body>
+</html>
