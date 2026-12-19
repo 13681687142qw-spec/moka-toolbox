@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SheetMatch 在线体验｜双表对账找差异 & 工资条拆分 - 墨卡效率工坊</title>
+<style>
+  :root{--bg:#0b1120;--card:#111827;--panel:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  .top-bar{background:linear-gradient(90deg,#059669,#2563eb);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;}
+  .top-bar a{color:#fef08a;text-decoration:none;background:rgba(0,0,0,.28);padding:5px 12px;border-radius:999px;}
+  main{max-width:1080px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  h1{font-size:22px;margin-bottom:6px;}
+  .sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr;}}
+  textarea{width:100%;height:130px;background:#020617;border:1px solid var(--border);color:#e2e8f0;border-radius:9px;padding:10px;font-family:monospace;font-size:12px;}
+  .btn{border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#10b981;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .btn-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;}
+  th,td{padding:8px 10px;border-bottom:1px solid #1e293b;text-align:left;}
+  th{background:#0f172a;color:#cbd5e1;}
+  .bad{background:rgba(239,68,68,.16);}
+  .warn{background:rgba(245,158,11,.15);}
+  .cta-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:14px 16px;}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span>📊 SheetMatch 在线体验版（告别 VLOOKUP 噩梦与按人头收费工资条 · 绝不上传薪资机密）</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="./index.html">← 全部 16 款离线工具</a>
+    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 买断离线 Pro / ¥6.9 反会员5件套 →</a>
+  </div>
+</div>
+<main>
+  <div class="card">
+    <h1>📊 双表快速对账找差异（免费文本体验版）</h1>
+    <p class="sub">粘贴两段「单号,金额」即可毫秒标红差额与漏记项；<b>离线永久 Pro 版（¥2.9）</b> 支持直接导入 <b>Excel `.xlsx` 与 GBK `.csv`</b>、10 万行秒级核对导出报告，并内置<b>一键拆分带表头 A4 工资条 + 员工独立 PNG 卡片打包 ZIP</b>！</p>
+    <div class="grid2">
+      <div>
+        <div style="font-size:12px;color:#34d399;font-weight:700;margin-bottom:5px;">表 A（财务台账：单号,金额）</div>
+        <textarea id="ta">ORD-001,12800
+ORD-002,6500
+ORD-003,4320.5
+ORD-004,5200</textarea>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#60a5fa;font-weight:700;margin-bottom:5px;">表 B（银行流水：单号,金额）</div>
+        <textarea id="tb">ORD-001,12800
+ORD-002,6380
+ORD-003,4320.5
+ORD-009,1680</textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn" id="btnRun">⚡ 一键核对差异</button>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔒 解锁直接导入 .xlsx + 工资条一键拆图 ZIP (¥2.9)</a>
+    </div>
+    <table><thead><tr><th>状态</th><th>单号</th><th>表A金额</th><th>表B金额</th><th>差额</th></tr></thead><tbody id="out"></tbody></table>
+  </div>
+  <div class="cta-box">
+    <div>
+      <div style="font-weight:800;font-size:15px;">🔥 财务 & HR 刚需：工资条和流水绝不传第三方小程序！</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">爱发电官方 24 小时付款秒发提取码 · 单文件 HTML 双击即用</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥2.9 →</a>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 反会员神器 5 件套 ¥6.9 →</a>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function parse(s){const m=new Map();s.trim().split(/\n+/).forEach(l=>{const[k,v]=l.split(/[,\t]+/);if(k)m.set(k.trim(),parseFloat(v)||0);});return m;}
+function run(){
+  const a=parse($('ta').value), b=parse($('tb').value), keys=new Set([...a.keys(),...b.keys()]);
+  let html='';
+  for(const k of keys){
+    const va=a.has(k)?a.get(k):null, vb=b.has(k)?b.get(k):null;
+    const d=(va||0)-(vb||0);
+    const st = va!==null&&vb!==null ? (Math.abs(d)<0.01?'🟢 一致':'🔴 金额不符') : (va!==null?'🟡 仅表A有':'🔵 仅表B有');
+    const cls = st.startsWith('🔴')?'bad':(st.startsWith('🟢')?'':'warn');
+    html+=`<tr class="${cls}"><td><b>${st}</b></td><td>${k}</td><td>${va===null?'—':va.toFixed(2)}</td><td>${vb===null?'—':vb.toFixed(2)}</td><td><b>${d>=0?'+':''}${d.toFixed(2)}</b></td></tr>`;
+  }
+  $('out').innerHTML=html;
+}
+$('btnRun').onclick=run; run();
+</script>
+</body>
+</html>

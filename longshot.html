@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongShot 在线体验｜聊天记录拼长图 & 隐私打码 - 墨卡效率工坊</title>
+<style>
+  :root{--bg:#0b1120;--card:#111827;--panel:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  .top-bar{background:linear-gradient(90deg,#1d4ed8,#059669);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;}
+  .top-bar a{color:#fef08a;text-decoration:none;background:rgba(0,0,0,.28);padding:5px 12px;border-radius:999px;}
+  main{max-width:1040px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  h1{font-size:22px;margin-bottom:6px;}
+  .sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .btn{border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#3b82f6;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .btn-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;}
+  .btn-sec{background:var(--panel);border:1px solid var(--border);color:var(--text);}
+  .stage{background:#020617;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;text-align:center;max-height:460px;overflow:auto;}
+  canvas{max-width:100%;height:auto;border-radius:6px;}
+  .cta-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.35);border-radius:12px;padding:14px 16px;}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span>🧩 LongShot 在线体验版（告别拼长图开 VIP 去水印 · 纯本地零上传）</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="./index.html">← 全部 16 款离线工具</a>
+    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥1.9 买断离线 Pro / ¥6.9 反会员5件套 →</a>
+  </div>
+</div>
+<main>
+  <div class="card">
+    <h1>🧩 聊天记录 / 长图无缝拼接（免费体验版）</h1>
+    <p class="sub">体验版支持拖入最多 <b>3 张截图</b> 实时竖向拼接并下载；<b>离线永久 Pro 版（仅 ¥1.9）</b> 解锁无限张数、<b>智能去手机顶栏/输入框无缝拼</b>、画笔马赛克隐私打码、以及<b>小红书/微信 3:4 防压缩自动切图打包 ZIP</b>！</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+      <button class="btn" id="btnPick">➕ 选择 2~3 张截图拼接</button>
+      <input type="file" id="fileIn" accept="image/*" multiple hidden>
+      <button class="btn btn-sec" id="btnDl">💾 下载拼好的长图</button>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔒 解锁去顶栏+隐私打码+3:4切片 ZIP (¥1.9)</a>
+    </div>
+    <div class="stage"><canvas id="cv" width="520" height="320"></canvas></div>
+  </div>
+  <div class="cta-box">
+    <div>
+      <div style="font-weight:800;font-size:15px;">🔥 手机拼长图 App 动辄 ¥18/月？¥1.9 买断离线版永久用！</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">爱发电官方 24 小时付款秒发提取码 · 聊天记录绝不上传服务器</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥1.9 →</a>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 反会员神器 5 件套 ¥6.9 →</a>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,520,320);
+ctx.fillStyle = '#94a3b8'; ctx.font = '700 16px sans-serif'; ctx.textAlign = 'center';
+ctx.fillText('点击上方「选择 2~3 张截图」即可实时本地竖向拼长图', 260, 165);
+let hasImg = false;
+$('btnPick').onclick = () => $('fileIn').click();
+$('fileIn').onchange = async e => {
+  const files = Array.from(e.target.files).slice(0, 3);
+  if (!files.length) return;
+  const imgs = await Promise.all(files.map(f => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = URL.createObjectURL(f); })));
+  const W = Math.min(900, Math.max(...imgs.map(i => i.naturalWidth)));
+  const hs = imgs.map(i => Math.round(i.naturalHeight * (W / i.naturalWidth)));
+  cv.width = W; cv.height = hs.reduce((a, b) => a + b, 0);
+  let y = 0;
+  imgs.forEach((img, idx) => { ctx.drawImage(img, 0, y, W, hs[idx]); y += hs[idx]; });
+  hasImg = true;
+};
+$('btnDl').onclick = () => {
+  if (!hasImg) return alert('请先选择截图');
+  const a = document.createElement('a'); a.download = 'longshot-lite.png'; a.href = cv.toDataURL('image/png'); a.click();
+};
+</script>
+</body>
+</html>

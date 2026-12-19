@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IDPhoto 在线体验｜证件照红白蓝换底 & 6寸排版 - 墨卡效率工坊</title>
+<style>
+  :root{--bg:#0b1120;--card:#111827;--panel:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  .top-bar{background:linear-gradient(90deg,#1d4ed8,#059669);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;}
+  .top-bar a{color:#fef08a;text-decoration:none;background:rgba(0,0,0,.28);padding:5px 12px;border-radius:999px;}
+  main{max-width:1020px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  h1{font-size:22px;margin-bottom:6px;}
+  .sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .btn{border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#3b82f6;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .btn-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;}
+  .sw{width:34px;height:30px;border-radius:7px;border:2px solid #475569;cursor:pointer;}
+  .sw.active{border-color:#fff;box-shadow:0 0 0 2px #3b82f6;}
+  .preview{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px;background:#020617;border:1px solid var(--border);border-radius:12px;padding:18px;}
+  .cta-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.35);border-radius:12px;padding:14px 16px;}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span>🪪 IDPhoto 在线体验版（告别证件照 App 每次导出付 ¥19~¥38 · 纯本地不传人脸）</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="./index.html">← 全部 16 款离线工具</a>
+    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 买断离线 Pro / ¥6.9 反会员5件套 →</a>
+  </div>
+</div>
+<main>
+  <div class="card">
+    <h1>🪪 证件照一键换红/白/蓝底（免费体验版）</h1>
+    <p class="sub">适合纯色墙面自拍或原有证件照 1 秒本地换底色！<b>离线永久 Pro 版（¥2.9）</b> 解锁<b>一寸/二寸/考公/学信网/护照全尺寸</b>、精细<b>边缘微调画笔 + 吸管取色</b>、考公报名精准控 <b>≤50KB</b>、以及<b>6 寸相纸 300DPI 自动多张冲印排版</b>（网上 1 块钱洗一版）！</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+      <button class="btn" id="btnPick">📸 拖入/选择照片试换底</button>
+      <input type="file" id="fileIn" accept="image/*" hidden>
+      <div class="sw active" data-c="#438edb" style="background:#438edb;"></div>
+      <div class="sw" data-c="#ffffff" style="background:#ffffff;"></div>
+      <div class="sw" data-c="#d92b2b" style="background:#d92b2b;"></div>
+      <span style="font-size:12px;color:#94a3b8;">容差:</span>
+      <input type="range" id="tol" min="10" max="100" value="42" style="width:110px;">
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔒 解锁画笔修边+≤50KB+6寸8张冲印排版 (¥2.9)</a>
+    </div>
+    <div class="preview"><canvas id="cv" width="240" height="336" style="border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);"></canvas></div>
+  </div>
+  <div class="cta-box">
+    <div>
+      <div style="font-weight:800;font-size:15px;">🔥 换个底色照相馆收 ¥20、App 收 ¥19 会员？¥2.9 永久装在自己电脑里！</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">爱发电官方 24 小时付款秒发提取码 · 人脸照片绝不传任何服务器</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥2.9 →</a>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 反会员神器 5 件套 ¥6.9 →</a>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let img = null, bg = '#438edb';
+function render() {
+  if (!img) return;
+  const W = 240, H = 336, sc = document.createElement('canvas'); sc.width = W; sc.height = H;
+  const sctx = sc.getContext('2d'), scale = Math.max(W/img.naturalWidth, H/img.naturalHeight);
+  sctx.drawImage(img, (W-img.naturalWidth*scale)/2, (H-img.naturalHeight*scale)*0.25, img.naturalWidth*scale, img.naturalHeight*scale);
+  const id = sctx.getImageData(0,0,W,H), d = id.data, r0 = d[0], g0 = d[1], b0 = d[2];
+  const tol = parseInt($('tol').value, 10), vis = new Uint8Array(W*H), q = [0, W-1, (H-1)*W, W*H-1], mask = new Uint8Array(W*H);
+  q.forEach(i => vis[i]=1);
+  while (q.length) {
+    const idx = q.pop(), k = idx*4;
+    const dist = Math.hypot(d[k]-r0, d[k+1]-g0, d[k+2]-b0);
+    if (dist <= tol * 1.4) {
+      mask[idx] = 1;
+      const x = idx % W, y = (idx - x) / W;
+      [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([nx,ny]) => {
+        if (nx>=0&&nx<W&&ny>=0&&ny<H){const ni=ny*W+nx; if(!vis[ni]){vis[ni]=1; q.push(ni);}}
+      });
+    }
+  }
+  const c = $('cv'), ctx = c.getContext('2d');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  for (let i=0;i<W*H;i++) if (mask[i]) d[i*4+3]=0;
+  sctx.putImageData(id,0,0); ctx.drawImage(sc,0,0);
+}
+document.querySelectorAll('.sw').forEach(el => el.onclick = () => {
+  document.querySelectorAll('.sw').forEach(x => x.classList.remove('active'));
+  el.classList.add('active'); bg = el.dataset.c; render();
+});
+$('tol').oninput = render;
+$('btnPick').onclick = () => $('fileIn').click();
+$('fileIn').onchange = e => { if (!e.target.files[0]) return; const i = new Image(); i.onload = () => { img = i; render(); }; i.src = URL.createObjectURL(e.target.files[0]); };
+// Demo portrait
+const dc = document.createElement('canvas'); dc.width=240; dc.height=336; const g=dc.getContext('2d');
+g.fillStyle='#e5e7eb'; g.fillRect(0,0,240,336);
+g.fillStyle='#1e293b'; g.beginPath(); g.ellipse(120,320,100,85,0,Math.PI,0); g.fill();
+g.fillStyle='#f2c5a6'; g.fillRect(104,190,32,48);
+g.fillStyle='#1f1b18'; g.beginPath(); g.ellipse(120,118,56,64,0,0,Math.PI*2); g.fill();
+g.fillStyle='#f7cfb2'; g.beginPath(); g.ellipse(120,136,46,58,0,0,Math.PI*2); g.fill();
+g.fillStyle='#1f1b18'; g.beginPath(); g.ellipse(120,94,48,30,0,Math.PI,0); g.fill();
+const di = new Image(); di.onload = () => { img = di; render(); }; di.src = dc.toDataURL();
+</script>
+</body>
+</html>

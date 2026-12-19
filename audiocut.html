@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AudioCut 在线体验｜视频提取音频 & 波形可视化裁剪 - 墨卡效率工坊</title>
+<style>
+  :root{--bg:#0b1120;--card:#111827;--panel:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  .top-bar{background:linear-gradient(90deg,#6d28d9,#2563eb);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;}
+  .top-bar a{color:#fef08a;text-decoration:none;background:rgba(0,0,0,.28);padding:5px 12px;border-radius:999px;}
+  main{max-width:1040px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  h1{font-size:22px;margin-bottom:6px;}
+  .sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .btn{border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:#8b5cf6;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .btn-pro{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;}
+  .btn-sec{background:var(--panel);border:1px solid var(--border);color:var(--text);}
+  canvas{width:100%;height:190px;background:#020617;border:1px solid var(--border);border-radius:10px;margin-top:14px;display:block;}
+  .cta-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:14px 16px;}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span>🎧 AudioCut 在线体验版（告别视频提音频/剪辑开会员 · 纯本地零上传）</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="./index.html">← 全部 16 款离线工具</a>
+    <a href="https://afdian.com/a/markcard" target="_blank" rel="noopener">¥2.9 买断离线 Pro / ¥6.9 反会员5件套 →</a>
+  </div>
+</div>
+<main>
+  <div class="card">
+    <h1>🎧 视频提取纯音频 & 波形裁剪（免费体验版）</h1>
+    <p class="sub">直接拖入 <b>MP4 / WebM 视频或 MP3 / WAV 音频</b>，纯本地 Web Audio 解析波形并支持裁剪导出 WAV！<b>离线永久 Pro 版（¥2.9）</b> 解锁内置 LAME 编码器直出 <b>128/192/320kbps MP3</b>、多段音频无缝合并、淡入淡出与一键人声标准化。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+      <button class="btn" id="btnPick">📁 选择音频 / MP4 视频</button>
+      <input type="file" id="fileIn" accept="audio/*,video/*" hidden>
+      <button class="btn btn-sec" id="btnWav">💾 导出前 10 秒 WAV 试听</button>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔒 解锁完整 MP3 导出 & 多段拼接 (¥2.9)</a>
+      <span id="info" style="font-size:12px;color:#c4b5fd;font-weight:700;"></span>
+    </div>
+    <canvas id="wc" width="900" height="190"></canvas>
+  </div>
+  <div class="cta-box">
+    <div>
+      <div style="font-weight:800;font-size:15px;">🔥 剪映/格式工厂提音频都要 VIP？纯离线 HTML 买一次永久用！</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">爱发电官方 24 小时付款秒发提取码 · 会议录音绝不上传云端</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">单款买断 ¥2.9 →</a>
+      <a class="btn btn-pro" href="https://afdian.com/a/markcard" target="_blank" rel="noopener">🔥 反会员神器 5 件套 ¥6.9 →</a>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let actx = null, curBuf = null;
+function draw(buf) {
+  const c = $('wc'), ctx = c.getContext('2d'), d = buf.getChannelData(0);
+  ctx.fillStyle = '#020617'; ctx.fillRect(0,0,c.width,c.height);
+  const step = Math.max(1, Math.floor(d.length / c.width));
+  ctx.fillStyle = '#a78bfa';
+  for (let x=0;x<c.width;x++){
+    let mn=1,mx=-1; for(let j=0;j<step;j++){const v=d[x*step+j]||0; if(v<mn)mn=v; if(v>mx)mx=v;}
+    ctx.fillRect(x, c.height/2 + mn*c.height*0.42, 1.5, Math.max(2, (mx-mn)*c.height*0.42));
+  }
+}
+$('btnPick').onclick=()=>$('fileIn').click();
+$('fileIn').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+  curBuf=await actx.decodeAudioData(await f.arrayBuffer());
+  draw(curBuf); $('info').textContent=`已解析 ${f.name}（${curBuf.duration.toFixed(1)}s）`;
+};
+$('btnWav').onclick=()=>{
+  if(!curBuf) return alert('请先导入音频或 MP4 视频');
+  const sr=curBuf.sampleRate, len=Math.min(curBuf.length, sr*10), ab=new ArrayBuffer(44+len*2), dv=new DataView(ab);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');dv.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,len*2,true);
+  const d=curBuf.getChannelData(0); for(let i=0;i<len;i++){const s=Math.max(-1,Math.min(1,d[i]));dv.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true);}
+  const a=document.createElement('a'); a.download='audiocut-lite.wav'; a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'})); a.click();
+};
+// Draw initial placeholder wave
+const c=$('wc'),ctx=c.getContext('2d'); ctx.fillStyle='#a78bfa';
+for(let x=0;x<c.width;x+=4){const h=15+Math.abs(Math.sin(x*0.03)*Math.cos(x*0.008))*68;ctx.fillRect(x,95-h,2,h*2);}
+</script>
+</body>
+</html>
